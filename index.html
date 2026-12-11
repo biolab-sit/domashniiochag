@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашний очаг — интернет-магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Абхазия · Самовывоз и доставка</span>
+      <div class="topbar-links">
+        <a href="#" data-nav="delivery">Доставка и оплата</a>
+        <a href="#" data-nav="contacts">Контакты</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="burger" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="#" data-nav="home" aria-label="На главную">
+        <img src="assets/logo.jpg" alt="Логотип магазина" class="brand-logo">
+        <span class="brand-name">Домашний очаг</span>
+      </a>
+
+      <button class="catalog-btn" id="catalogToggle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Каталог
+      </button>
+
+      <div class="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="searchInput" placeholder="Искать товары..." aria-label="Поиск по товарам">
+        <button class="search-btn" id="searchBtn">Найти</button>
+      </div>
+
+      <nav class="header-actions">
+        <a class="action" href="#" data-nav="account" id="accountNavBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="action-label">Профиль</span>
+        </a>
+        <a class="action" href="#" data-nav="orders">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="action-label">Заказы</span>
+        </a>
+        <a class="action cart-action" href="#" data-nav="cart" id="cartNavBtn">
+          <span class="cart-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h2l2.1 9.2a2 2 0 002 1.6h7.9a2 2 0 002-1.6L20 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>
+            <span class="badge" id="cartBadge">0</span>
+          </span>
+          <span class="action-label">Корзина</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Category nav -->
+    <div class="catnav">
+      <div class="container catnav-inner" id="categoryNav">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content (views) -->
+  <main class="main">
+
+    <!-- HOME / CATALOG VIEW -->
+    <section class="view active" id="view-home">
+      <!-- Hero banner -->
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="hero-kicker">Интернет-магазин для дома</p>
+            <h1>Тепло и уют для вашего <span class="accent">дома</span></h1>
+            <p class="hero-sub">Интернет-магазин «Домашний очаг»: каталог товаров, корзина, оформление заказа, личный кабинет и отзывы. Прототип готов к доработке под ваш ассортимент.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" id="heroCatalogBtn">Перейти в каталог</button>
+              <span class="hero-note">Цены в ₽ · Оплата онлайн / при получении</span>
+            </div>
+          </div>
+          <div class="hero-banner">
+            <div class="hero-banner-card">
+              <div class="hero-banner-top">
+                <span class="pill">Новинки</span>
+                <span class="pill pill-muted">5000+ товаров</span>
+              </div>
+              <div class="hero-banner-graphic">
+                <div class="hbg-item hbg-1"></div>
+                <div class="hbg-item hbg-2"></div>
+                <div class="hbg-item hbg-3"></div>
+              </div>
+              <p class="hero-banner-caption">Место для промо-баннеров и акций</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perks -->
+      <div class="perks">
+        <div class="container perks-grid">
+          <div class="perk">
+            <div class="perk-icon">🚚</div>
+            <div><strong>Доставка и самовывоз</strong><p>Удобный способ получения</p></div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">💳</div>
+            <div><strong>Онлайн-оплата</strong><p>Безопасная оплата в рублях</p></div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">↩️</div>
+            <div><strong>Простой возврат</strong><p>Понятные условия</p></div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">💬</div>
+            <div><strong>Отзывы покупателей</strong><p>Реальный опыт выбора</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog section -->
+      <div class="catalog-section" id="catalogSection">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Каталог</p>
+              <h2 id="catalogTitle">Популярные товары</h2>
+            </div>
+            <p class="section-count"><span id="productCount">0</span> товаров</p>
+          </div>
+
+          <div class="catalog-layout">
+            <!-- Filters -->
+            <aside class="filters" id="filtersPanel">
+              <div class="filters-head">
+                <h3>Фильтры</h3>
+                <button class="link-btn" id="resetFilters">Сбросить</button>
+              </div>
+
+              <div class="filter-block">
+                <label class="filter-label" for="filterCategory">Категория</label>
+                <select id="filterCategory" class="filter-select">
+                  <option value="all">Все категории</option>
+                </select>
+              </div>
+
+              <div class="filter-block">
+                <p class="filter-label">Цена, ₽</p>
+                <div class="price-inputs">
+                  <input type="number" id="priceMin" class="filter-input" placeholder="от" min="0">
+                  <input type="number" id="priceMax" class="filter-input" placeholder="до" min="0">
+                </div>
+              </div>
+
+              <div class="filter-block">
+                <label class="filter-check">
+                  <input type="checkbox" id="filterInStock">
+                  <span>Только в наличии</span>
+                </label>
+                <label class="filter-check">
+                  <input type="checkbox" id="filterDiscount">
+                  <span>Со скидкой</span>
+                </label>
+              </div>
+
+              <div class="filter-block">
+                <p class="filter-label">Минимальный рейтинг</p>
+                <select id="filterRating" class="filter-select">
+                  <option value="0">Любой</option>
+                  <option value="4">От 4 ★</option>
+                  <option value="4.5">От 4.5 ★</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary btn-full" id="applyFiltersBtn">Показать</button>
+              <p class="filters-note">Это демонстрационные фильтры. В рабочей версии будут подгружаться из базы (бренды, характеристики и т. д.).</p>
+            </aside>
+
+            <!-- Products -->
+            <div class="catalog-main">
+              <div class="catalog-toolbar">
+                <button class="filters-mobile-btn" id="mobileFiltersBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Фильтры
+                </button>
+                <div class="sort-wrap">
+                  <label for="sortSelect">Сортировка:</label>
+                  <select id="sortSelect" class="sort-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="rating">По рейтингу</option>
+                    <option value="new">Сначала новинки</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="products-grid" id="productsGrid">
+                <!-- product cards rendered by JS -->
+              </div>
+
+              <div class="pagination" id="pagination">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT VIEW -->
+    <section class="view" id="view-product">
+      <div class="container">
+        <button class="back-link" id="backToCatalog">← Назад в каталог</button>
+        <div class="product-page" id="productPage">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section class="view" id="view-cart">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Покупка</p>
+            <h2>Корзина</h2>
+          </div>
+        </div>
+        <div class="cart-layout" id="cartLayout">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT VIEW -->
+    <section class="view" id="view-checkout">
+      <div class="container">
+        <button class="back-link" id="backToCart">← Вернуться в корзину</button>
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Оформление</p>
+            <h2>Оформление заказа</h2>
+          </div>
+        </div>
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <div class="form-card">
+              <h3>1. Контактные данные</h3>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Имя *</span>
+                  <input type="text" id="cName" required placeholder="Ваше имя">
+                </label>
+                <label class="field">
+                  <span>Телефон *</span>
+                  <input type="tel" id="cPhone" required placeholder="+7 ___ ___-__-__">
+                </label>
+                <label class="field field-full">
+                  <span>Email (для чека и статуса заказа)</span>
+                  <input type="email" id="cEmail" placeholder="example@mail.ru">
+                </label>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>2. Способ получения</h3>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="pickup" checked>
+                  <span class="radio-card-body">
+                    <strong>Самовывоз</strong>
+                    <span>Бесплатно · Адрес пункта выдачи уточняется</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="delivery">
+                  <span class="radio-card-body">
+                    <strong>Доставка</strong>
+                    <span>Стоимость и сроки рассчитываются по адресу</span>
+                  </span>
+                </label>
+              </div>
+              <label class="field field-full" id="addressField" style="display:none; margin-top:14px;">
+                <span>Адрес доставки *</span>
+                <input type="text" id="cAddress" placeholder="Город, улица, дом, квартира">
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h3>3. Оплата</h3>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="online" checked>
+                  <span class="radio-card-body">
+                    <strong>Онлайн-оплата (рубли)</strong>
+                    <span>Банковская карта / СБП — через платёжный сервис (подключается)</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="onreceive">
+                  <span class="radio-card-body">
+                    <strong>При получении</strong>
+                    <span>Наличными или картой при самовывозе/доставке</span>
+                  </span>
+                </label>
+              </div>
+              <div class="payment-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Место для интеграции онлайн-оплаты: после подключения мерчанта (эквайринг в RUB) здесь будет кнопка перехода на защищённую платёжную страницу.</span>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>Комментарий к заказу</h3>
+              <label class="field field-full">
+                <span>Комментарий (необязательно)</span>
+                <textarea id="cComment" rows="3" placeholder="Удобное время, пожелания по доставке..."></textarea>
+              </label>
+            </div>
+
+            <p class="form-error" id="checkoutError" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-lg">Подтвердить заказ</button>
+            <p class="form-legal">Нажимая кнопку, вы соглашаетесь с условиями обработки персональных данных и правилами магазина (разделы добавляются при запуске).</p>
+          </form>
+
+          <div class="checkout-summary">
+            <div class="summary-card">
+              <h3>Ваш заказ</h3>
+              <div id="checkoutItems"></div>
+              <div class="summary-lines">
+                <div class="summary-line"><span>Товары</span><span id="checkoutSubtotal">0 ₽</span></div>
+                <div class="summary-line"><span>Доставка</span><span id="checkoutDelivery">Бесплатно</span></div>
+              </div>
+              <div class="summary-total"><span>Итого</span><span id="checkoutTotal">0 ₽</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER SUCCESS VIEW -->
+    <section class="view" id="view-success">
+      <div class="container success-wrap">
+        <div class="success-card">
+          <div class="success-icon">✓</div>
+          <h2>Заказ принят!</h2>
+          <p class="success-text">Это демонстрация оформления заказа. В рабочей версии здесь будет номер заказа, статус оплаты и уведомление на телефон/email.</p>
+          <div class="success-order" id="successOrderInfo"></div>
+          <div class="success-actions">
+            <button class="btn btn-primary" id="successHomeBtn">На главную</button>
+            <button class="btn btn-outline" id="successOrdersBtn">Мои заказы</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT VIEW -->
+    <section class="view" id="view-account">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Личный кабинет</p>
+            <h2>Профиль</h2>
+          </div>
+        </div>
+        <div class="account-layout">
+          <aside class="account-side">
+            <div class="account-user">
+              <div class="avatar">Г</div>
+              <div>
+                <strong id="accountNameDisplay">Гость</strong>
+                <p id="accountPhoneDisplay">Войдите, чтобы видеть заказы</p>
+              </div>
+            </div>
+            <nav class="account-menu">
+              <button class="account-menu-item active" data-account-tab="profile">Профиль</button>
+              <button class="account-menu-item" data-account-tab="orders">Мои заказы</button>
+              <button class="account-menu-item" data-account-tab="reviews">Мои отзывы</button>
+              <button class="account-menu-item" data-account-tab="favorites">Избранное</button>
+            </nav>
+          </aside>
+
+          <div class="account-main">
+            <div class="account-tab active" id="account-tab-profile">
+              <div class="form-card">
+                <h3>Данные профиля</h3>
+                <p class="muted" style="margin-bottom:16px;">Скелет личного кабинета. В рабочей версии будет вход по телефону (SMS) и сохранение данных.</p>
+                <div class="form-grid">
+                  <label class="field"><span>Имя</span><input type="text" id="accName" placeholder="Ваше имя"></label>
+                  <label class="field"><span>Телефон</span><input type="tel" id="accPhone" placeholder="+7 ___ ___-__-__"></label>
+                  <label class="field field-full"><span>Email</span><input type="email" id="accEmail" placeholder="example@mail.ru"></label>
+                  <label class="field field-full"><span>Адрес (для доставки)</span><input type="text" id="accAddress" placeholder="Город, улица, дом"></label>
+                </div>
+                <button class="btn btn-primary" id="saveProfileBtn" style="margin-top:16px;">Сохранить</button>
+                <p class="muted" id="profileSavedMsg" style="margin-top:10px; display:none; color:#1a9a5c;">Данные сохранены (демо, локально в браузере).</p>
+              </div>
+            </div>
+
+            <div class="account-tab" id="account-tab-orders">
+              <div class="form-card">
+                <h3>Мои заказы</h3>
+                <div id="ordersList" class="orders-list">
+                  <!-- rendered by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="account-tab" id="account-tab-reviews">
+              <div class="form-card">
+                <h3>Мои отзывы</h3>
+                <div id="myReviewsList">
+                  <p class="muted">Вы ещё не оставляли отзывов. Оставить отзыв можно на странице товара после покупки (в рабочей версии — после получения заказа).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="account-tab" id="account-tab-favorites">
+              <div class="form-card">
+                <h3>Избранное</h3>
+                <p class="muted">Раздел «Избранное» — заготовка под будущий функционал (сохранение понравившихся товаров).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERY/CONTACTS simple view -->
+    <section class="view" id="view-info">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Информация</p>
+            <h2 id="infoTitle">Доставка и оплата</h2>
+          </div>
+        </div>
+        <div class="form-card info-card" id="infoContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="assets/logo.jpg" alt="Логотип" class="footer-logo">
+          <span class="footer-name">Домашний очаг</span>
+        </div>
+        <p>Магазин товаров для дома. Абхазия · Оплата в рублях.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Покупателям</h4>
+          <a href="#" data-nav="delivery">Доставка и оплата</a>
+          <a href="#" data-nav="home">Каталог</a>
+          <a href="#" data-nav="account">Личный кабинет</a>
+        </div>
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <a href="#" data-nav="contacts">Контакты</a>
+          <a href="#" class="muted-link">О магазине (заглушка)</a>
+          <a href="#" class="muted-link">Политика конфиденциальности</a>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <p class="footer-contact">Телефон: +7 (___) ___-__-__</p>
+          <p class="footer-contact">Email: info@example.com</p>
+          <p class="footer-contact">Адрес самовывоза: уточняется</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Домашний очаг. Прототип для согласования.</span>
+      <span class="muted">Сделано как демонстрационная версия</span>
+    </div>
+  </footer>
+
+  <!-- Mobile filters drawer overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
