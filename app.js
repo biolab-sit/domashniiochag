@@ -277,10 +277,13 @@
       : '<span class="pbadge pbadge-out">Нет в наличии</span>';
     const ratingHTML = rating.count
       ? `<span class="rating"><span class="star">★</span> ${rating.rating.toFixed(1)} <span class="reviews-count">(${rating.count})</span></span>`
-      : '<span class="muted product-no-reviews">Нет отзывов</span>';
+      : '';
     const metaParts = [];
     if (product.brand && product.brand !== 'Домашний очаг') metaParts.push(escapeHtml(product.brand));
     if (product.sku) metaParts.push('Арт. ' + escapeHtml(product.sku));
+    const metaHTML = rating.count || metaParts.length
+      ? `<div class="product-meta">${ratingHTML}<span class="product-sku">${metaParts.join(' · ')}</span></div>`
+      : '';
 
     let action;
     if (product.stock <= 0) {
@@ -306,10 +309,7 @@
           <div class="product-category">${escapeHtml(product.category)}</div>
           <h3 class="product-title"><a href="#" data-open-product="${product.id}">${escapeHtml(product.title)}</a></h3>
           <div class="product-price-row"><span class="price-current">${price}</span></div>
-          <div class="product-meta">
-            ${ratingHTML}
-            <span class="product-sku">${metaParts.join(' · ')}</span>
-          </div>
+          ${metaHTML}
           <div class="product-actions">${action}</div>
         </div>
       </article>`;
@@ -459,7 +459,7 @@
           ${buyHTML}
           <div class="product-delivery-note">
             <span>Самовывоз и доставка по Абхазии</span>
-            <span>Оплата в рублях</span>
+            <span>Оплата при получении</span>
           </div>
           <button type="button" class="fav-link ${isFavorite ? 'active' : ''}" data-fav="${product.id}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-8.1C.5 9.5 1.3 6.1 4 4.2c2.1-1.5 5-1.2 6.8.6L12 6l1.2-1.2c1.8-1.8 4.7-2.1 6.8-.6 2.7 1.9 3.5 5.3 1.3 8.7C19 16.6 12 21 12 21z" stroke="currentColor" stroke-width="1.7"/></svg>
@@ -627,7 +627,7 @@
         </div>
         <div class="summary-total"><span>К оплате</span><span>${fmtPrice(total)}</span></div>
         <button type="button" class="btn btn-primary btn-full" id="goCheckoutBtn">Перейти к оформлению</button>
-        <p class="summary-note">Онлайн-оплата в рублях подключается после выбора платёжного мерчанта. Сейчас — демонстрационный режим.</p>
+        <p class="summary-note">Оплата при получении — наличными или картой при самовывозе или доставке.</p>
       </div>`;
 
     const checkoutButton = $('goCheckoutBtn');
@@ -671,7 +671,6 @@
     const email = $('cEmail').value.trim();
     const delivery = (qs('input[name="delivery"]:checked') || {}).value || 'pickup';
     const address = $('cAddress').value.trim();
-    const payment = (qs('input[name="payment"]:checked') || {}).value || 'online';
     const comment = $('cComment').value.trim();
     const error = $('checkoutError');
 
@@ -691,8 +690,8 @@
     const order = {
       id: uid(),
       date: todayStr(),
-      status: payment === 'online' ? 'Ожидает оплаты (демо)' : 'Оформлен (демо)',
-      payment: payment === 'online' ? 'Онлайн-оплата (RUB)' : 'При получении',
+      status: 'Оформлен (демо)',
+      payment: 'При получении',
       delivery: delivery === 'delivery' ? 'Доставка' : 'Самовывоз',
       address: delivery === 'delivery' ? address : 'Пункт самовывоза (уточняется)',
       name,
@@ -826,10 +825,9 @@
         </ul>
         <h3>Оплата</h3>
         <ul class="info-list">
-          <li><strong>Онлайн-оплата</strong> — банковской картой или через платёжный сервис. Подключается после выбора мерчанта (эквайринг в ₽).</li>
-          <li><strong>При получении</strong> — наличными или картой, если доступно.</li>
+          <li><strong>При получении</strong> — наличными или картой при самовывозе или доставке.</li>
         </ul>
-        <p class="muted">Демонстрационный режим: реальные платежи и точные условия доставки будут подключены при запуске.</p>`;
+        <p class="muted">Демонстрационный режим: заказ подтверждается менеджером, оплата при получении.</p>`;
     } else {
       title.textContent = 'Контакты';
       content.innerHTML = `
@@ -840,7 +838,7 @@
         <h3>Самовывоз</h3>
         <p>Адрес пункта выдачи: уточняется.</p>
         <p>График работы: уточняется.</p>
-        <p class="muted">Регион: Абхазия. Оплата в рублях.</p>`;
+        <p class="muted">Регион: Абхазия. Оплата при получении, в рублях.</p>`;
     }
     showView('info');
   }
