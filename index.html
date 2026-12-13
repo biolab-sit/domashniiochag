@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Домашний очаг — интернет-магазин</title>
+  <meta name="theme-color" content="#5a1e2b">
+  <title>Домашний очаг — посуда и кухонные аксессуары</title>
+  <meta name="description" content="Домашний очаг — посуда, кухонные аксессуары и товары для дома. Самовывоз и доставка по Абхазии, оплата в рублях.">
+  <link rel="icon" href="assets/logo-hearth.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <!-- Top bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>Абхазия · Самовывоз и доставка</span>
+      <span class="topbar-note">Самовывоз и доставка · Оплата в рублях</span>
       <div class="topbar-links">
         <a href="#" data-nav="delivery">Доставка и оплата</a>
         <a href="#" data-nav="contacts">Контакты</a>
@@ -27,9 +30,15 @@
       <button class="burger" id="burgerBtn" aria-label="Меню">
         <span></span><span></span><span></span>
       </button>
-      <a class="brand" href="#" data-nav="home" aria-label="На главную">
-        <img src="assets/logo.jpg" alt="Логотип магазина" class="brand-logo">
-        <span class="brand-name">Домашний очаг</span>
+
+      <a class="brand" href="#" data-nav="home" aria-label="Домашний очаг — на главную">
+        <span class="brand-badge">
+          <img src="assets/logo-hearth.png" alt="Эмблема «Домашний очаг»" class="brand-logo">
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Домашний очаг</span>
+          <span class="brand-tagline">посуда и кухонные аксессуары</span>
+        </span>
       </a>
 
       <button class="catalog-btn" id="catalogToggle">
@@ -39,12 +48,12 @@
 
       <div class="search">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="text" id="searchInput" placeholder="Искать товары..." aria-label="Поиск по товарам">
+        <input type="text" id="searchInput" placeholder="Найти тарелку, кастрюлю, бокал..." aria-label="Поиск по товарам">
         <button class="search-btn" id="searchBtn">Найти</button>
       </div>
 
       <nav class="header-actions">
-        <a class="action" href="#" data-nav="account" id="accountNavBtn">
+        <a class="action" href="#" data-nav="account">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
           <span class="action-label">Профиль</span>
         </a>
@@ -52,7 +61,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <span class="action-label">Заказы</span>
         </a>
-        <a class="action cart-action" href="#" data-nav="cart" id="cartNavBtn">
+        <a class="action cart-action" href="#" data-nav="cart">
           <span class="cart-icon-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h2l2.1 9.2a2 2 0 002 1.6h7.9a2 2 0 002-1.6L20 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>
             <span class="badge" id="cartBadge">0</span>
@@ -64,41 +73,38 @@
 
     <!-- Category nav -->
     <div class="catnav">
-      <div class="container catnav-inner" id="categoryNav">
-        <!-- filled by JS -->
-      </div>
+      <div class="container catnav-inner" id="categoryNav"></div>
     </div>
   </header>
 
-  <!-- Main content (views) -->
   <main class="main">
 
-    <!-- HOME / CATALOG VIEW -->
+    <!-- ================= HOME ================= -->
     <section class="view active" id="view-home">
-      <!-- Hero banner -->
       <div class="hero">
         <div class="container hero-inner">
           <div class="hero-text">
-            <p class="hero-kicker">Интернет-магазин для дома</p>
-            <h1>Тепло и уют для вашего <span class="accent">дома</span></h1>
-            <p class="hero-sub">Интернет-магазин «Домашний очаг»: постельное бельё, подушки, одеяла, покрывала и другие товары для дома. Заказывайте онлайн с самовывозом или доставкой.</p>
+            <p class="hero-kicker"><span class="kicker-line"></span> Аҽышҭаара · Домашний очаг</p>
+            <h1>Посуда и уют<br>для вашего <em>дома</em></h1>
+            <p class="hero-sub">Тарелки, кастрюли, чайники и кухонные мелочи, которые делают дом теплее. Более 6000 товаров в наличии — выбирайте и заказывайте онлайн.</p>
             <div class="hero-cta">
-              <button class="btn btn-primary" id="heroCatalogBtn">Перейти в каталог</button>
-              <span class="hero-note">Цены в ₽ · Оплата онлайн / при получении</span>
+              <button class="btn btn-primary btn-lg-inline" id="heroCatalogBtn">Перейти в каталог</button>
+              <span class="hero-note">Самовывоз · Доставка<br>Оплата картой или при получении</span>
+            </div>
+            <div class="hero-stats">
+              <div><strong>6000+</strong><span>товаров</span></div>
+              <div><strong>14</strong><span>категорий товаров</span></div>
+              <div><strong>₽</strong><span>оплата в рублях</span></div>
             </div>
           </div>
-          <div class="hero-banner">
-            <div class="hero-banner-card">
-              <div class="hero-banner-top">
-                <span class="pill">Новинки</span>
-                <span class="pill pill-muted">Товары в наличии</span>
-              </div>
-              <div class="hero-banner-graphic">
-                <div class="hbg-item hbg-1"></div>
-                <div class="hbg-item hbg-2"></div>
-                <div class="hbg-item hbg-3"></div>
-              </div>
-              <p class="hero-banner-caption">Текстиль и товары для уютного дома</p>
+
+          <div class="hero-visual">
+            <div class="hero-pattern"></div>
+            <div class="hero-nameplate">
+              <img src="assets/name-banner.jpg" alt="Название магазина: Аҽышҭаара · Домашний Очаг — магазин посуды и кухонных аксессуаров">
+            </div>
+            <div class="hero-seal">
+              <img src="assets/logo-mark.png" alt="Логотип Домашний очаг">
             </div>
           </div>
         </div>
@@ -108,25 +114,71 @@
       <div class="perks">
         <div class="container perks-grid">
           <div class="perk">
-            <div class="perk-icon">🚚</div>
-            <div><strong>Доставка и самовывоз</strong><p>Удобный способ получения</p></div>
+            <span class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <div><strong>Самовывоз и доставка</strong><p>Удобный способ получения заказа</p></div>
           </div>
           <div class="perk">
-            <div class="perk-icon">💳</div>
+            <span class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
             <div><strong>Онлайн-оплата</strong><p>Безопасная оплата в рублях</p></div>
           </div>
           <div class="perk">
-            <div class="perk-icon">↩️</div>
-            <div><strong>Простой возврат</strong><p>Понятные условия</p></div>
+            <span class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 108-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 4v4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div><strong>Простой возврат</strong><p>Понятные условия обмена</p></div>
           </div>
           <div class="perk">
-            <div class="perk-icon">💬</div>
+            <span class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
             <div><strong>Отзывы покупателей</strong><p>Реальный опыт выбора</p></div>
           </div>
         </div>
       </div>
 
-      <!-- Catalog section -->
+      <!-- Category tiles -->
+      <div class="container">
+        <div class="tiles" id="categoryTiles">
+          <a class="tile" href="#" data-tile-cat="Посуда и сервировка">
+            <span class="tile-media"><img src="assets/products/plates.svg" alt="Посуда и сервировка" loading="lazy"></span>
+            <span class="tile-body"><strong>Посуда и сервировка</strong><span>Сервировка на каждый день</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Кастрюли и сковороды">
+            <span class="tile-media"><img src="assets/products/pots.svg" alt="Кастрюли и сковороды" loading="lazy"></span>
+            <span class="tile-body"><strong>Кастрюли и сковороды</strong><span>Для дома и большой кухни</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Кухонные принадлежности">
+            <span class="tile-media"><img src="assets/products/utensils.svg" alt="Кухонные принадлежности" loading="lazy"></span>
+            <span class="tile-body"><strong>Кухонные принадлежности</strong><span>Всё, что нужно под рукой</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Хранение и порядок">
+            <span class="tile-media"><img src="assets/products/storage.svg" alt="Хранение и порядок" loading="lazy"></span>
+            <span class="tile-body"><strong>Хранение и порядок</strong><span>Контейнеры, банки, корзины</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Текстиль и уют">
+            <span class="tile-media"><img src="assets/products/towels.svg" alt="Текстиль и уют" loading="lazy"></span>
+            <span class="tile-body"><strong>Текстиль и уют</strong><span>Полотенца, пледы, скатерти</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Декор и интерьер">
+            <span class="tile-media"><img src="assets/products/vase.svg" alt="Декор и интерьер" loading="lazy"></span>
+            <span class="tile-body"><strong>Декор и интерьер</strong><span>Вазы, свечи, зеркала</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Электрика и свет">
+            <span class="tile-media"><img src="assets/products/bulbs.svg" alt="Электрика и свет" loading="lazy"></span>
+            <span class="tile-body"><strong>Электрика и свет</strong><span>Лампы и светильники</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Уборка и гигиена">
+            <span class="tile-media"><img src="assets/products/cleaning.svg" alt="Уборка и гигиена" loading="lazy"></span>
+            <span class="tile-body"><strong>Уборка и гигиена</strong><span>Для чистоты в доме</span></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Catalog -->
       <div class="catalog-section" id="catalogSection">
         <div class="container">
           <div class="section-head">
@@ -134,11 +186,10 @@
               <p class="section-kicker">Каталог</p>
               <h2 id="catalogTitle">Популярные товары</h2>
             </div>
-            <p class="section-count"><span id="productCount">0</span> товаров</p>
+            <p class="section-count"><span id="productCount">0</span> <span id="productCountWord">товаров</span></p>
           </div>
 
           <div class="catalog-layout">
-            <!-- Filters -->
             <aside class="filters" id="filtersPanel">
               <div class="filters-head">
                 <h3>Фильтры</h3>
@@ -165,26 +216,12 @@
                   <input type="checkbox" id="filterInStock">
                   <span>Только в наличии</span>
                 </label>
-                <label class="filter-check">
-                  <input type="checkbox" id="filterDiscount">
-                  <span>Со скидкой</span>
-                </label>
-              </div>
-
-              <div class="filter-block">
-                <p class="filter-label">Минимальный рейтинг</p>
-                <select id="filterRating" class="filter-select">
-                  <option value="0">Любой</option>
-                  <option value="4">От 4 ★</option>
-                  <option value="4.5">От 4.5 ★</option>
-                </select>
               </div>
 
               <button class="btn btn-primary btn-full" id="applyFiltersBtn">Показать</button>
               <p class="filters-note">Фильтры помогают быстро найти нужный товар по категории, цене и наличию.</p>
             </aside>
 
-            <!-- Products -->
             <div class="catalog-main">
               <div class="catalog-toolbar">
                 <button class="filters-mobile-btn" id="mobileFiltersBtn">
@@ -197,36 +234,50 @@
                     <option value="popular">По популярности</option>
                     <option value="price-asc">Сначала дешевле</option>
                     <option value="price-desc">Сначала дороже</option>
-                    <option value="rating">По рейтингу</option>
                     <option value="new">Сначала новинки</option>
+                    <option value="name">По названию</option>
                   </select>
                 </div>
               </div>
 
-              <div class="products-grid" id="productsGrid">
-                <!-- product cards rendered by JS -->
-              </div>
-
-              <div class="pagination" id="pagination">
-                <!-- rendered by JS -->
-              </div>
+              <div class="products-grid" id="productsGrid"></div>
+              <div class="pagination" id="pagination"></div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About / nameplate -->
+      <div class="about" id="aboutSection">
+        <div class="container about-inner">
+          <div class="about-visual">
+            <div class="about-pattern"></div>
+            <img src="assets/name-banner.jpg" alt="Вывеска магазина «Домашний очаг»" class="about-nameplate">
+          </div>
+          <div class="about-text">
+            <p class="section-kicker">О магазине</p>
+            <h2>Домашний очаг — это про тепло</h2>
+            <p>«Аҽышҭаара» переводится как «Домашний очаг». Мы собрали посуду и кухонные аксессуары, с которыми готовить и накрывать на стол приятно каждый день.</p>
+            <ul class="about-list">
+              <li>Более 6000 позиций: от тарелок и бокалов до кастрюль и мелочей.</li>
+              <li>Самовывоз и доставка, оплата в рублях.</li>
+              <li>Поможем подобрать комплект под ваш стол и кухню.</li>
+            </ul>
+            <button class="btn btn-outline" id="aboutCatalogBtn">Смотреть каталог</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PRODUCT VIEW -->
+    <!-- ================= PRODUCT ================= -->
     <section class="view" id="view-product">
       <div class="container">
         <button class="back-link" id="backToCatalog">← Назад в каталог</button>
-        <div class="product-page" id="productPage">
-          <!-- rendered by JS -->
-        </div>
+        <div class="product-page" id="productPage"></div>
       </div>
     </section>
 
-    <!-- CART VIEW -->
+    <!-- ================= CART ================= -->
     <section class="view" id="view-cart">
       <div class="container">
         <div class="section-head">
@@ -235,13 +286,11 @@
             <h2>Корзина</h2>
           </div>
         </div>
-        <div class="cart-layout" id="cartLayout">
-          <!-- rendered by JS -->
-        </div>
+        <div class="cart-layout" id="cartLayout"></div>
       </div>
     </section>
 
-    <!-- CHECKOUT VIEW -->
+    <!-- ================= CHECKOUT ================= -->
     <section class="view" id="view-checkout">
       <div class="container">
         <button class="back-link" id="backToCart">← Вернуться в корзину</button>
@@ -278,7 +327,7 @@
                   <input type="radio" name="delivery" value="pickup" checked>
                   <span class="radio-card-body">
                     <strong>Самовывоз</strong>
-                    <span>Бесплатно · Адрес пункта выдачи уточняется</span>
+                    <span>Бесплатно · адрес пункта выдачи уточняется</span>
                   </span>
                 </label>
                 <label class="radio-card">
@@ -302,7 +351,7 @@
                   <input type="radio" name="payment" value="online" checked>
                   <span class="radio-card-body">
                     <strong>Онлайн-оплата (рубли)</strong>
-                    <span>Банковская карта / СБП — через платёжный сервис (подключается)</span>
+                    <span>Банковская карта / СБП — через платёжный сервис</span>
                   </span>
                 </label>
                 <label class="radio-card">
@@ -315,7 +364,7 @@
               </div>
               <div class="payment-note">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span>Место для интеграции онлайн-оплаты: после подключения мерчанта (эквайринг в RUB) здесь будет кнопка перехода на защищённую платёжную страницу.</span>
+                <span>Онлайн-оплата подключается после выбора мерчанта (эквайринг в ₽). Сейчас форма работает в демонстрационном режиме.</span>
               </div>
             </div>
 
@@ -329,7 +378,7 @@
 
             <p class="form-error" id="checkoutError" aria-live="polite"></p>
             <button type="submit" class="btn btn-primary btn-lg">Подтвердить заказ</button>
-            <p class="form-legal">Нажимая кнопку, вы соглашаетесь с условиями обработки персональных данных и правилами магазина (разделы добавляются при запуске).</p>
+            <p class="form-legal">Нажимая кнопку, вы соглашаетесь с условиями обработки персональных данных и правилами магазина.</p>
           </form>
 
           <div class="checkout-summary">
@@ -347,13 +396,13 @@
       </div>
     </section>
 
-    <!-- ORDER SUCCESS VIEW -->
+    <!-- ================= SUCCESS ================= -->
     <section class="view" id="view-success">
       <div class="container success-wrap">
         <div class="success-card">
           <div class="success-icon">✓</div>
           <h2>Заказ принят!</h2>
-          <p class="success-text">Это демонстрация оформления заказа. В рабочей версии здесь будет номер заказа, статус оплаты и уведомление на телефон/email.</p>
+          <p class="success-text">Демонстрационное оформление заказа. В рабочей версии здесь будет номер заказа, статус оплаты и уведомление на телефон/email.</p>
           <div class="success-order" id="successOrderInfo"></div>
           <div class="success-actions">
             <button class="btn btn-primary" id="successHomeBtn">На главную</button>
@@ -363,7 +412,7 @@
       </div>
     </section>
 
-    <!-- ACCOUNT VIEW -->
+    <!-- ================= ACCOUNT ================= -->
     <section class="view" id="view-account">
       <div class="container">
         <div class="section-head">
@@ -375,7 +424,7 @@
         <div class="account-layout">
           <aside class="account-side">
             <div class="account-user">
-              <div class="avatar">Г</div>
+              <div class="avatar" id="accountAvatar">Г</div>
               <div>
                 <strong id="accountNameDisplay">Гость</strong>
                 <p id="accountPhoneDisplay">Войдите, чтобы видеть заказы</p>
@@ -393,7 +442,7 @@
             <div class="account-tab active" id="account-tab-profile">
               <div class="form-card">
                 <h3>Данные профиля</h3>
-                <p class="muted" style="margin-bottom:16px;">Скелет личного кабинета. В рабочей версии будет вход по телефону (SMS) и сохранение данных.</p>
+                <p class="muted" style="margin-bottom:16px;">Демонстрационный личный кабинет. В рабочей версии — вход по телефону (SMS) и сохранение данных на сервере.</p>
                 <div class="form-grid">
                   <label class="field"><span>Имя</span><input type="text" id="accName" placeholder="Ваше имя"></label>
                   <label class="field"><span>Телефон</span><input type="tel" id="accPhone" placeholder="+7 ___ ___-__-__"></label>
@@ -401,32 +450,28 @@
                   <label class="field field-full"><span>Адрес (для доставки)</span><input type="text" id="accAddress" placeholder="Город, улица, дом"></label>
                 </div>
                 <button class="btn btn-primary" id="saveProfileBtn" style="margin-top:16px;">Сохранить</button>
-                <p class="muted" id="profileSavedMsg" style="margin-top:10px; display:none; color:#1a9a5c;">Данные сохранены (демо, локально в браузере).</p>
+                <p class="muted" id="profileSavedMsg" style="margin-top:10px; display:none; color:#2e7d4f;">Данные сохранены (локально в браузере).</p>
               </div>
             </div>
 
             <div class="account-tab" id="account-tab-orders">
               <div class="form-card">
                 <h3>Мои заказы</h3>
-                <div id="ordersList" class="orders-list">
-                  <!-- rendered by JS -->
-                </div>
+                <div id="ordersList" class="orders-list"></div>
               </div>
             </div>
 
             <div class="account-tab" id="account-tab-reviews">
               <div class="form-card">
                 <h3>Мои отзывы</h3>
-                <div id="myReviewsList">
-                  <p class="muted">Вы ещё не оставляли отзывов. Оставить отзыв можно на странице товара после покупки (в рабочей версии — после получения заказа).</p>
-                </div>
+                <div id="myReviewsList"></div>
               </div>
             </div>
 
             <div class="account-tab" id="account-tab-favorites">
               <div class="form-card">
                 <h3>Избранное</h3>
-                <p class="muted">Раздел «Избранное» — заготовка под будущий функционал (сохранение понравившихся товаров).</p>
+                <div id="favoritesList"></div>
               </div>
             </div>
           </div>
@@ -434,7 +479,7 @@
       </div>
     </section>
 
-    <!-- DELIVERY/CONTACTS simple view -->
+    <!-- ================= INFO ================= -->
     <section class="view" id="view-info">
       <div class="container">
         <div class="section-head">
@@ -451,13 +496,17 @@
 
   <!-- Footer -->
   <footer class="footer">
+    <div class="footer-pattern"></div>
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="footer-brand-row">
-          <img src="assets/logo.jpg" alt="Логотип" class="footer-logo">
-          <span class="footer-name">Домашний очаг</span>
+          <span class="footer-logo-badge"><img src="assets/logo-hearth.png" alt="Логотип «Домашний очаг»" class="footer-logo"></span>
+          <span class="footer-copy">
+            <span class="footer-name">Домашний очаг</span>
+            <span class="footer-tagline">Аҽышҭаара · посуда и кухонные аксессуары</span>
+          </span>
         </div>
-        <p>Магазин товаров для дома. Абхазия · Оплата в рублях.</p>
+        <p>Посуда, кухонные аксессуары и товары для дома. Абхазия · оплата в рублях.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -469,29 +518,26 @@
         <div class="footer-col">
           <h4>Компания</h4>
           <a href="#" data-nav="contacts">Контакты</a>
-          <a href="#" class="muted-link">О магазине (заглушка)</a>
-          <a href="#" class="muted-link">Политика конфиденциальности</a>
+          <a href="#" data-about>О магазине</a>
         </div>
         <div class="footer-col">
           <h4>Контакты</h4>
-          <p class="footer-contact">Телефон: +7 (___) ___-__-__</p>
-          <p class="footer-contact">Email: info@example.com</p>
-          <p class="footer-contact">Адрес самовывоза: уточняется</p>
+          <p class="footer-contact">Телефон: по запросу</p>
+          <p class="footer-contact">Email: по запросу</p>
+          <p class="footer-contact">Самовывоз: адрес уточняется</p>
         </div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 Домашний очаг. Прототип для согласования.</span>
-      <span class="muted">Сделано как демонстрационная версия</span>
+      <span>© 2026 «Домашний очаг». Все права защищены.</span>
+      <span class="muted">Демонстрационная версия для согласования</span>
     </div>
   </footer>
 
-  <!-- Mobile filters drawer overlay -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
-
-  <!-- Toast -->
   <div class="toast" id="toast" aria-live="polite"></div>
 
+  <script src="products.data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

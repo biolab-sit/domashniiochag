@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="76%">
+      <stop offset="0" stop-color="#FCF6EA"/>
+      <stop offset="1" stop-color="#EFDEC2"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DFC07A"/>
+      <stop offset="0.5" stop-color="#C8A45D"/>
+      <stop offset="1" stop-color="#AA8646"/>
+    </linearGradient>
+    <linearGradient id="porc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#FBF4E7"/>
+      <stop offset="1" stop-color="#E7D7B9"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DCDFE1"/>
+      <stop offset="0.35" stop-color="#B7BBBF"/>
+      <stop offset="0.55" stop-color="#E6E9EB"/>
+      <stop offset="1" stop-color="#9CA1A6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D5E4E1"/>
+      <stop offset="0.5" stop-color="#F4FAF8"/>
+      <stop offset="1" stop-color="#CBDCD8"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8AF7C"/>
+      <stop offset="1" stop-color="#A87C4B"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E7D2"/>
+      <stop offset="1" stop-color="#DCC7A4"/>
+    </linearGradient>
+    <pattern id="plaid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 30H120M0 90H120M30 0V120M90 0V120" stroke="#C8A45D" stroke-width="2" opacity="0.10"/>
+      <path d="M0 60H120M60 0V120" stroke="#5B1B24" stroke-width="1" opacity="0.06"/>
+    </pattern>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#A98A5B" flood-opacity="0.30"/>
+    </filter>
+    <filter id="softsm" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#A98A5B" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <rect width="900" height="900" fill="url(#plaid)"/>
+  <ellipse cx="450" cy="712" rx="238" ry="34" fill="#B99B6C" opacity="0.26"/>
+  <g filter="url(#soft)" transform="translate(450 540) scale(1.3) translate(-450 -540)">
+
+    <path d="M300 470h300l-34 190c-6 30-32 50-62 50H396c-30 0-56-20-62-50z" fill="url(#wood)" stroke="#A87C4B" stroke-width="3"/>
+    <path d="M310 520h280M316 570h268M322 620h256" stroke="#B98C58" stroke-width="4" opacity="0.6"/>
+    <path d="M330 470c0-52 54-94 120-94s120 42 120 94" fill="none" stroke="#A87C4B" stroke-width="16"/>
+    <path d="M320 486h260" stroke="#EFD9B4" stroke-width="8" opacity="0.7"/>
+    <path d="M360 470c8-30 44-52 90-52s82 22 90 52" fill="none" stroke="#D8AF7C" stroke-width="5"/>
+    <rect x="278" y="452" width="344" height="34" rx="17" fill="#D8AF7C" stroke="#A87C4B" stroke-width="3"/>
+  
+  </g>
+</svg>
