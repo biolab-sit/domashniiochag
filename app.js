@@ -53,9 +53,11 @@
 
   // ---------- Catalog data ----------
   const IMAGE_NAMES = window.DOMA_IMAGES || [];
+  const PHOTOS = window.DOMA_PHOTOS || {};
   const PRODUCTS = (window.DOMA_PRODUCTS || []).map(p => ({
     ...p,
-    image: 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
+    photo: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : '',
+    image: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
     searchText: [p.title, p.brand, p.category, p.sku].join(' ').toLowerCase()
   }));
   const PRODUCT_BY_ID = new Map(PRODUCTS.map(p => [p.id, p]));
@@ -127,6 +129,10 @@
   }
 
   function sortPopular(a, b) {
+    // В демо сначала показываем товары с реальными фотографиями, внутри — кураторский порядок.
+    const pa = a.photo ? 0 : 1;
+    const pb = b.photo ? 0 : 1;
+    if (pa !== pb) return pa - pb;
     const fa = a.featured || 9999;
     const fb = b.featured || 9999;
     if (fa !== fb) return fa - fb;
@@ -298,7 +304,7 @@
       <article class="product-card" data-product-id="${product.id}">
         <div class="product-media">
           <a class="product-media-link" href="#" data-open-product="${product.id}" aria-label="${escapeHtml(product.title)}">
-            <img class="product-img" src="${product.image}" alt="${escapeHtml(product.title)}" loading="lazy">
+            <img class="product-img${product.photo ? ' product-img--photo' : ''}" src="${product.image}" alt="${escapeHtml(product.title)}" loading="lazy">
           </a>
           ${stockBadge}
           <button type="button" class="fav-btn ${isFavorite ? 'active' : ''}" data-fav="${product.id}" aria-label="${isFavorite ? 'Убрать из избранного' : 'В избранное'}">
@@ -445,7 +451,7 @@
       <div class="product-detail">
         <div class="product-gallery">
           <div class="product-gallery-main">
-            <img src="${product.image}" alt="${escapeHtml(product.title)}">
+            <img class="${product.photo ? 'is-photo' : ''}" src="${product.image}" alt="${escapeHtml(product.title)}">
           </div>
         </div>
         <div class="product-info">
