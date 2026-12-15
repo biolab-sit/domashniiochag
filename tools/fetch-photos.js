@@ -3,6 +3,7 @@
 // Запуск: node tools/fetch-photos.js
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const sharp = require('C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\imgtool\\node_modules\\sharp');
 
 const ROOT = 'C:\\Users\\user\\Documents\\domashniy-ochag';
@@ -29,6 +30,16 @@ function originalUrls(thumb) {
 
 const tasks = [...byImage.entries()].map(([img, ids]) => ({ img, ids, file: ids[0] + '.webp' }));
 const photos = {};
+// Сохраняем уже сгенерированные фото (в том числе из Galamart), чтобы пересборка карты их не потеряла.
+const oldMapFile = path.join(ROOT, 'photos.data.js');
+if (fs.existsSync(oldMapFile)) {
+  const sb = { window: {} };
+  vm.runInNewContext(fs.readFileSync(oldMapFile, 'utf8'), sb);
+  for (const [id, file] of Object.entries(sb.window.DOMA_PHOTOS || {})) {
+    const p = path.join(OUT_DIR, file);
+    if (fs.existsSync(p) && fs.statSync(p).size > 3000) photos[id] = file;
+  }
+}
 const failed = [];
 let done = 0;
 
