@@ -58,32 +58,72 @@
     ...p,
     photo: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : '',
     image: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
-    searchText: [p.title, p.brand, p.category, p.sku].join(' ').toLowerCase()
+    searchText: [p.title, p.brand, p.category, p.subcategory, p.sku, p.variantLabel].join(' ').toLowerCase()
   }));
   const PRODUCT_BY_ID = new Map(PRODUCTS.map(p => [p.id, p]));
 
-  const CATEGORY_ORDER = [
+  const TAXONOMY = Array.isArray(window.DOMA_TAXONOMY) ? window.DOMA_TAXONOMY : [];
+  const CATEGORY_META = new Map(TAXONOMY.map(c => [c.name, c]));
+  const ORDER = TAXONOMY.map(c => c.name);
+  for (const p of PRODUCTS) {
+    if (p.category && !ORDER.includes(p.category)) ORDER.push(p.category);
+  }
+  const CATEGORY_ORDER = ORDER.filter(cat => PRODUCTS.some(p => p.category === cat));
+  const CATEGORIES = CATEGORY_ORDER;
+
+  const SUBCATEGORY_MAP = new Map();
+  const CATEGORY_COUNTS = new Map();
+  const SUBCATEGORY_COUNTS = new Map();
+  for (const p of PRODUCTS) {
+    if (!p.category) continue;
+    CATEGORY_COUNTS.set(p.category, (CATEGORY_COUNTS.get(p.category) || 0) + 1);
+    if (p.subcategory) {
+      const subKey = p.category + '||' + p.subcategory;
+      SUBCATEGORY_COUNTS.set(subKey, (SUBCATEGORY_COUNTS.get(subKey) || 0) + 1);
+    }
+  }
+  for (const cat of CATEGORIES) {
+    const meta = CATEGORY_META.get(cat);
+    const ordered = meta && Array.isArray(meta.subs) ? meta.subs.slice() : [];
+    for (const p of PRODUCTS) {
+      if (p.category === cat && p.subcategory && !ordered.includes(p.subcategory)) {
+        ordered.push(p.subcategory);
+      }
+    }
+    SUBCATEGORY_MAP.set(cat, ordered.filter(sub => (SUBCATEGORY_COUNTS.get(cat + '||' + sub) || 0) > 0));
+  }
+
+  // Группы одинаковых товаров разных размеров / вариантов
+  const GROUP_MEMBERS = new Map();
+  for (const p of PRODUCTS) {
+    if (!p.groupId) continue;
+    if (!GROUP_MEMBERS.has(p.groupId)) GROUP_MEMBERS.set(p.groupId, []);
+    GROUP_MEMBERS.get(p.groupId).push(p);
+  }
+  function variantSort(a, b) {
+    const na = parseFloat(String(a.variantLabel || '').replace(',', '.'));
+    const nb = parseFloat(String(b.variantLabel || '').replace(',', '.'));
+    const sa = Number.isFinite(na) ? na : Number.MAX_SAFE_INTEGER;
+    const sb = Number.isFinite(nb) ? nb : Number.MAX_SAFE_INTEGER;
+    if (sa !== sb) return sa - sb;
+    return String(a.variantLabel || '').localeCompare(String(b.variantLabel || ''), 'ru') ||
+      a.title.localeCompare(b.title, 'ru') || a.id - b.id;
+  }
+  for (const list of GROUP_MEMBERS.values()) list.sort(variantSort);
+
+  const QUICK_CATEGORIES = [
     'Посуда и сервировка',
     'Кастрюли и сковороды',
     'Кухонные принадлежности',
-    'Хранение и порядок',
-    'Текстиль и уют',
-    'Декор и интерьер',
-    'Уборка и гигиена',
-    'Инструменты и крепёж',
-    'Электрика и свет',
-    'Сад и растения',
-    'Техника для дома',
-    'Канцелярия и творчество',
-    'Авто и отдых',
-    'Разное'
+    'Крупная техника',
+    'Техника для дома'
   ];
-  const CATEGORIES = CATEGORY_ORDER.filter(cat => PRODUCTS.some(p => p.category === cat));
 
   // ---------- State ----------
   const state = {
     view: 'home',
     category: 'all',
+    subcategory: 'all',
     query: '',
     minPrice: null,
     maxPrice: null,
@@ -92,6 +132,7 @@
     page: 1,
     perPage: 12,
     activeProductId: null,
+    megaCategory: QUICK_CATEGORIES.find(cat => CATEGORIES.includes(cat)) || CATEGORIES[0] || '',
     cart: load('demo_cart', []),
     orders: load('demo_orders', []),
     profile: load('demo_profile', { name: '', phone: '', email: '', address: '' }),
@@ -107,6 +148,58 @@
 
   // ---------- Derived ----------
   function getProduct(id) { return PRODUCT_BY_ID.get(Number(id)); }
+  function groupMembersOf(product) {
+    if (!product) return [];
+    if (product.groupId && GROUP_MEMBERS.has(product.groupId)) return GROUP_MEMBERS.get(product.groupId);
+    return [product];
+  }
+  function priceRange(list) {
+    const prices = list.map(item => Number(item.price) || 0).filter(price => price > 0);
+    if (!prices.length) return { min: 0, max: 0, from: false };
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    return { min, max, from: min !== max };
+  }
+  function pickRepresentative(members) {
+    return members.slice().sort((a, b) => {
+      const sa = (a.stock > 0 ? 0 : 2) + (a.photo ? 0 : 1);
+      const sb = (b.stock > 0 ? 0 : 2) + (b.photo ? 0 : 1);
+      if (sa !== sb) return sa - sb;
+      const pa = a.price > 0 ? a.price : Number.MAX_SAFE_INTEGER;
+      const pb = b.price > 0 ? b.price : Number.MAX_SAFE_INTEGER;
+      if (pa !== pb) return pa - pb;
+      return a.id - b.id;
+    })[0];
+  }
+  function makeCardItem(product, matched = null) {
+    const members = groupMembersOf(product);
+    const matchedList = matched && matched.length ? matched : [product];
+    return { product, matched: matchedList, members, prices: priceRange(matchedList) };
+  }
+  function collapseProducts(list) {
+    const buckets = new Map();
+    for (const p of list) {
+      const key = p.groupId ? 'g' + p.groupId : 'p' + p.id;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(p);
+    }
+    const items = [];
+    for (const matched of buckets.values()) {
+      const product = pickRepresentative(matched);
+      const members = groupMembersOf(product);
+      items.push({ product, matched, members, prices: priceRange(matched) });
+    }
+    return items;
+  }
+
+  function displayTitle(product) {
+    if (!product) return '';
+    const title = String(product.title || '');
+    const label = String(product.variantLabel || '');
+    if (!label || title.toLowerCase().includes(label.toLowerCase())) return title;
+    return `${title} (${label})`;
+  }
+
   function cartCount() { return state.cart.reduce((sum, item) => sum + item.qty, 0); }
   function cartItemsDetailed() {
     return state.cart.map(item => {
@@ -145,6 +238,9 @@
     const query = state.query.trim().toLowerCase();
     if (query) list = list.filter(p => p.searchText.includes(query));
     if (state.category !== 'all') list = list.filter(p => p.category === state.category);
+    if (state.category !== 'all' && state.subcategory !== 'all') {
+      list = list.filter(p => p.subcategory === state.subcategory);
+    }
     if (state.minPrice !== null && state.minPrice !== '') {
       list = list.filter(p => p.price >= Number(state.minPrice));
     }
@@ -153,15 +249,27 @@
     }
     if (state.inStockOnly) list = list.filter(p => p.stock > 0);
 
+    const items = collapseProducts(list);
     switch (state.sort) {
-      case 'price-asc': list.sort((a, b) => a.price - b.price); break;
-      case 'price-desc': list.sort((a, b) => b.price - a.price); break;
-      case 'name': list.sort((a, b) => a.title.localeCompare(b.title, 'ru')); break;
-      case 'stock': list.sort((a, b) => b.stock - a.stock || a.title.localeCompare(b.title, 'ru')); break;
-      case 'new': list.sort((a, b) => b.id - a.id); break;
-      default: list.sort(sortPopular);
+      case 'price-asc':
+        items.sort((a, b) => (a.prices.min || Infinity) - (b.prices.min || Infinity) || a.product.title.localeCompare(b.product.title, 'ru'));
+        break;
+      case 'price-desc':
+        items.sort((a, b) => (b.prices.max || 0) - (a.prices.max || 0) || a.product.title.localeCompare(b.product.title, 'ru'));
+        break;
+      case 'name':
+        items.sort((a, b) => a.product.title.localeCompare(b.product.title, 'ru'));
+        break;
+      case 'stock':
+        items.sort((a, b) => b.product.stock - a.product.stock || a.product.title.localeCompare(b.product.title, 'ru'));
+        break;
+      case 'new':
+        items.sort((a, b) => b.product.id - a.product.id);
+        break;
+      default:
+        items.sort((a, b) => sortPopular(a.product, b.product));
     }
-    return list;
+    return items;
   }
 
   // ---------- Navigation ----------
@@ -178,6 +286,15 @@
     render();
   }
 
+  function closeMegaMenu() {
+    const catnav = qs('.catnav');
+    const mega = $('megaMenu');
+    const toggle = $('megaToggle');
+    if (catnav) catnav.classList.remove('mega-open');
+    if (mega) mega.classList.remove('open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  }
+
   function closeMobileMenus() {
     const filters = $('filtersPanel');
     const overlay = $('drawerOverlay');
@@ -185,6 +302,9 @@
     if (filters) filters.classList.remove('open');
     if (overlay) overlay.classList.remove('show');
     if (catnav) catnav.classList.remove('open');
+    const burger = $('burgerBtn');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+    closeMegaMenu();
   }
 
   function goHome() {
@@ -218,50 +338,171 @@
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
-  // ---------- Category navigation ----------
-  function renderCategoryNav() {
-    const nav = $('categoryNav');
-    if (!nav) return;
-    const items = ['all', ...CATEGORIES];
-    nav.innerHTML = items.map(category => {
-      const label = category === 'all' ? 'Все товары' : category;
-      const active = state.category === category ? 'active' : '';
-      return `<button type="button" class="catnav-link ${active}" data-cat="${escapeHtml(category)}">${escapeHtml(label)}</button>`;
-    }).join('');
-    const activeChip = nav.querySelector('.catnav-link.active');
-    if (activeChip && nav.scrollWidth > nav.clientWidth) {
-      const navRect = nav.getBoundingClientRect();
-      const chipRect = activeChip.getBoundingClientRect();
-      const delta = chipRect.left - navRect.left;
-      if (delta < 0 || chipRect.right > navRect.right) {
-        nav.scrollLeft = Math.max(0, nav.scrollLeft + delta - 32);
-      }
+  // ---------- Category navigation / mega menu ----------
+  function orderedTopCategories() {
+    const ordered = [];
+    for (const cat of QUICK_CATEGORIES) {
+      if (CATEGORIES.includes(cat) && !ordered.includes(cat)) ordered.push(cat);
     }
-    updateCatnavFade();
+    for (const cat of CATEGORIES) {
+      if (!ordered.includes(cat)) ordered.push(cat);
+    }
+    return ordered;
   }
 
-  function updateCatnavFade() {
+  function renderCategoryNav() {
     const nav = $('categoryNav');
-    if (!nav) return;
-    const bar = nav.closest('.catnav');
-    if (!bar) return;
-    const max = nav.scrollWidth - nav.clientWidth;
-    bar.classList.toggle('nav-start', nav.scrollLeft > 4);
-    bar.classList.toggle('nav-end', max > 4 && nav.scrollLeft < max - 4);
+    if (nav) {
+      nav.innerHTML = orderedTopCategories().map((category, index) => {
+        const active = state.category === category ? ' active' : '';
+        const extra = index >= 5 ? ' catnav-extra' : '';
+        return `<button type="button" class="catnav-link${active}${extra}" data-cat="${escapeHtml(category)}">${escapeHtml(category)}</button>`;
+      }).join('');
+    }
+
+    const mega = $('megaMenu');
+    if (mega) {
+      const current = CATEGORIES.includes(state.megaCategory) ? state.megaCategory : CATEGORIES[0];
+      state.megaCategory = current;
+      mega.innerHTML = `
+        <div class="mega-shell">
+          <nav class="mega-cats" aria-label="Разделы каталога">
+            ${CATEGORIES.map(category => {
+              const meta = CATEGORY_META.get(category) || {};
+              const icon = meta.icon || 'basket';
+              const count = CATEGORY_COUNTS.get(category) || 0;
+              const isCurrent = category === current;
+              return `<button type="button" class="mega-cat-btn${isCurrent ? ' active' : ''}" data-mega-cat-btn="${escapeHtml(category)}" aria-pressed="${isCurrent}">
+                <span class="mega-cat-icon"><img src="assets/products/${escapeHtml(icon)}.svg" alt="" loading="lazy"></span>
+                <span class="mega-cat-name">${escapeHtml(category)}</span>
+                <span class="mega-cat-count">${count}</span>
+                <svg class="mega-cat-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>`;
+            }).join('')}
+          </nav>
+          <div class="mega-detail" id="megaDetail"></div>
+        </div>`;
+    }
+    renderMegaDetail();
+  }
+
+  function setMegaCategory(category) {
+    if (!CATEGORIES.includes(category) || state.megaCategory === category) return;
+    state.megaCategory = category;
+    const mega = $('megaMenu');
+    if (mega) {
+      qsa('[data-mega-cat-btn]', mega).forEach(btn => {
+        const active = btn.getAttribute('data-mega-cat-btn') === category;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    renderMegaDetail();
+  }
+
+  function renderMegaDetail() {
+    const detail = $('megaDetail');
+    if (!detail) return;
+    const category = state.megaCategory;
+    if (!category || !CATEGORIES.includes(category)) {
+      detail.innerHTML = '';
+      return;
+    }
+    const meta = CATEGORY_META.get(category) || {};
+    const subs = SUBCATEGORY_MAP.get(category) || [];
+    const count = CATEGORY_COUNTS.get(category) || 0;
+    const icon = meta.icon || 'basket';
+    detail.innerHTML = `
+      <div class="mega-detail-head">
+        <span class="mega-detail-icon"><img src="assets/products/${escapeHtml(icon)}.svg" alt="" loading="lazy"></span>
+        <div>
+          <div class="mega-detail-title">${escapeHtml(category)}</div>
+          <div class="mega-detail-count">${count} ${plural(count, 'товар', 'товара', 'товаров')}</div>
+        </div>
+      </div>
+      <div class="mega-subs">
+        ${subs.length ? subs.map(sub => {
+          const subCount = SUBCATEGORY_COUNTS.get(category + '||' + sub) || 0;
+          const subActive = state.category === category && state.subcategory === sub;
+          return `<button type="button" class="mega-sub${subActive ? ' active' : ''}" data-cat="${escapeHtml(category)}" data-sub="${escapeHtml(sub)}">${escapeHtml(sub)} <span>${subCount}</span></button>`;
+        }).join('') : '<span class="mega-subs-empty">Подразделы не заданы</span>'}
+      </div>
+      <button type="button" class="mega-all-btn${state.category === category && state.subcategory === 'all' ? ' active' : ''}" data-cat="${escapeHtml(category)}" data-sub="all">Все товары раздела <span>${count}</span></button>`;
   }
 
   function syncCategorySelect() {
     const select = $('filterCategory');
     if (!select) return;
     select.innerHTML = '<option value="all">Все категории</option>' +
-      CATEGORIES.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
-    select.value = state.category || 'all';
+      CATEGORIES.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)} (${CATEGORY_COUNTS.get(category) || 0})</option>`).join('');
+    select.value = CATEGORIES.includes(state.category) ? state.category : 'all';
+    if (select.value === 'all' && state.category !== 'all') state.category = 'all';
   }
 
-  function chooseCategory(category) {
-    state.category = category;
+  function syncSubcategorySelect() {
+    const select = $('filterSubcategory');
+    if (!select) return;
+    if (state.category === 'all' || !CATEGORIES.includes(state.category)) {
+      let html = '<option value="all">Все подразделы</option>';
+      for (const category of CATEGORIES) {
+        const subs = SUBCATEGORY_MAP.get(category) || [];
+        if (!subs.length) continue;
+        html += `<optgroup label="${escapeHtml(category)}">` +
+          subs.map(sub => `<option value="${escapeHtml(category)}|||${escapeHtml(sub)}">${escapeHtml(sub)} (${SUBCATEGORY_COUNTS.get(category + '||' + sub) || 0})</option>`).join('') +
+          '</optgroup>';
+      }
+      select.innerHTML = html;
+      select.value = 'all';
+    } else {
+      const subs = SUBCATEGORY_MAP.get(state.category) || [];
+      select.innerHTML = '<option value="all">Все подразделы</option>' +
+        subs.map(sub => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)} (${SUBCATEGORY_COUNTS.get(state.category + '||' + sub) || 0})</option>`).join('');
+      select.value = subs.includes(state.subcategory) ? state.subcategory : 'all';
+      if (select.value === 'all' && state.subcategory !== 'all') state.subcategory = 'all';
+    }
+  }
+
+  function renderSubcategoryChips() {
+    const root = $('subcategoryChips');
+    if (!root) return;
+    if (state.category === 'all' || !CATEGORIES.includes(state.category) || state.query.trim()) {
+      root.innerHTML = '';
+      root.style.display = 'none';
+      return;
+    }
+    const subs = SUBCATEGORY_MAP.get(state.category) || [];
+    if (!subs.length) {
+      root.innerHTML = '';
+      root.style.display = 'none';
+      return;
+    }
+    root.style.display = '';
+    root.innerHTML =
+      `<button type="button" class="subchip ${state.subcategory === 'all' ? 'active' : ''}" data-sub-chip="all">Все <span>${CATEGORY_COUNTS.get(state.category) || 0}</span></button>` +
+      subs.map(sub => {
+        const count = SUBCATEGORY_COUNTS.get(state.category + '||' + sub) || 0;
+        const active = state.subcategory === sub ? 'active' : '';
+        return `<button type="button" class="subchip ${active}" data-sub-chip="${escapeHtml(sub)}">${escapeHtml(sub)} <span>${count}</span></button>`;
+      }).join('');
+  }
+
+  function chooseCategory(category, subcategory = 'all') {
+    if (category === 'all' || !CATEGORIES.includes(category)) {
+      state.category = 'all';
+      state.subcategory = 'all';
+    } else {
+      state.category = category;
+      state.subcategory = subcategory && subcategory !== 'all' ? subcategory : 'all';
+    }
     state.page = 1;
+    if (state.query.trim()) {
+      state.query = '';
+      const input = $('searchInput');
+      if (input) input.value = '';
+    }
     syncCategorySelect();
+    syncSubcategorySelect();
+    renderSubcategoryChips();
     renderCategoryNav();
     if (state.view !== 'home') {
       showView('home');
@@ -272,15 +513,40 @@
     closeMobileMenus();
   }
 
+  function chooseSubcategory(subcategory) {
+    if (state.category === 'all') return;
+    state.subcategory = subcategory || 'all';
+    if (state.subcategory !== 'all' && !(SUBCATEGORY_MAP.get(state.category) || []).includes(state.subcategory)) {
+      state.subcategory = 'all';
+    }
+    state.page = 1;
+    syncSubcategorySelect();
+    renderSubcategoryChips();
+    renderCategoryNav();
+    renderProducts();
+    scrollToCatalog();
+  }
+
   // ---------- Product grid ----------
-  function productCardHTML(product) {
-    const inCart = state.cart.some(item => item.id === product.id);
+  function productCardHTML(item) {
+    const product = item && item.product ? item.product : item;
+    const members = item && item.members ? item.members : groupMembersOf(product);
+    const prices = item && item.prices ? item.prices : priceRange([product]);
+    const isGroup = members.length > 1;
+    const inCart = state.cart.some(entry => entry.id === product.id);
     const isFavorite = state.favorites.includes(product.id);
     const rating = getRatingInfo(product);
-    const price = product.price > 0 ? fmtPrice(product.price) : 'Цена по запросу';
-    const stockBadge = product.stock > 0
-      ? ''
-      : '<span class="pbadge pbadge-out">Нет в наличии</span>';
+    const price = prices.min > 0
+      ? (prices.from ? 'от ' + fmtPrice(prices.min) : fmtPrice(prices.min))
+      : 'Цена по запросу';
+    const allOut = members.every(member => (Number(member.stock) || 0) <= 0);
+    const badges = [];
+    if (isGroup) {
+      badges.push(`<span class="pbadge pbadge-variants">${members.length} ${plural(members.length, 'вариант', 'варианта', 'вариантов')}</span>`);
+    }
+    if (allOut) {
+      badges.push('<span class="pbadge pbadge-out">Нет в наличии</span>');
+    }
     const ratingHTML = rating.count
       ? `<span class="rating"><span class="star">★</span> ${rating.rating.toFixed(1)} <span class="reviews-count">(${rating.count})</span></span>`
       : '';
@@ -290,9 +556,20 @@
     const metaHTML = rating.count || metaParts.length
       ? `<div class="product-meta">${ratingHTML}<span class="product-sku">${metaParts.join(' · ')}</span></div>`
       : '';
+    const variantLabels = isGroup
+      ? members.map(member => member.variantLabel).filter(Boolean).join(' · ')
+      : '';
+    const variantsHint = isGroup && variantLabels
+      ? `<div class="product-variants-hint" title="${escapeHtml(variantLabels)}">${escapeHtml(variantLabels)}</div>`
+      : '';
+    const categoryLine = product.subcategory
+      ? `${product.category} · ${product.subcategory}`
+      : product.category;
 
     let action;
-    if (product.stock <= 0) {
+    if (isGroup) {
+      action = `<button type="button" class="btn-cart btn-cart-variants" data-open-product="${product.id}">Выбрать вариант</button>`;
+    } else if (product.stock <= 0) {
       action = '<button type="button" class="btn-cart" disabled>Нет в наличии</button>';
     } else if (product.price <= 0) {
       action = `<button type="button" class="btn-cart" data-ask-price="${product.id}">Уточнить цену</button>`;
@@ -306,15 +583,16 @@
           <a class="product-media-link" href="#" data-open-product="${product.id}" aria-label="${escapeHtml(product.title)}">
             <img class="product-img${product.photo ? ' product-img--photo' : ''}" src="${product.image}" alt="${escapeHtml(product.title)}" loading="lazy">
           </a>
-          ${stockBadge}
+          ${badges.length ? `<div class="pbadges">${badges.join('')}</div>` : ''}
           <button type="button" class="fav-btn ${isFavorite ? 'active' : ''}" data-fav="${product.id}" aria-label="${isFavorite ? 'Убрать из избранного' : 'В избранное'}">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-8.1C.5 9.5 1.3 6.1 4 4.2c2.1-1.5 5-1.2 6.8.6L12 6l1.2-1.2c1.8-1.8 4.7-2.1 6.8-.6 2.7 1.9 3.5 5.3 1.3 8.7C19 16.6 12 21 12 21z" stroke="currentColor" stroke-width="1.7"/></svg>
           </button>
         </div>
         <div class="product-body">
-          <div class="product-category">${escapeHtml(product.category)}</div>
+          <div class="product-category" title="${escapeHtml(categoryLine)}">${escapeHtml(categoryLine)}</div>
           <h3 class="product-title"><a href="#" data-open-product="${product.id}">${escapeHtml(product.title)}</a></h3>
           <div class="product-price-row"><span class="price-current">${price}</span></div>
+          ${variantsHint}
           ${metaHTML}
           <div class="product-actions">${action}</div>
         </div>
@@ -322,6 +600,7 @@
   }
 
   function renderProducts() {
+    renderSubcategoryChips();
     const all = getFilteredProducts();
     const total = all.length;
     const totalPages = Math.max(1, Math.ceil(total / state.perPage));
@@ -336,7 +615,9 @@
     if (state.query.trim()) {
       title.textContent = `Результаты по запросу «${state.query.trim()}»`;
     } else if (state.category !== 'all') {
-      title.textContent = state.category;
+      title.textContent = state.subcategory !== 'all'
+        ? `${state.category} · ${state.subcategory}`
+        : state.category;
     } else {
       title.textContent = 'Витрина магазина';
     }
@@ -395,6 +676,7 @@
       return;
     }
 
+    const members = groupMembersOf(product).slice().sort(variantSort);
     const rating = getRatingInfo(product);
     const reviews = getReviews(product.id);
     const isFavorite = state.favorites.includes(product.id);
@@ -405,6 +687,7 @@
     const specs = [
       ['Артикул', product.sku || '—'],
       ['Категория', product.category],
+      ['Подраздел', product.subcategory || '—'],
       ['Бренд', product.brand],
       ['Единица измерения', product.unit],
       ['Наличие', product.stock > 0 ? `${product.stock} ${product.unit}` : 'Нет в наличии']
@@ -429,10 +712,29 @@
           </div>`).join('')
       : '<p class="muted">Пока никто не оставил отзыв. Будьте первым.</p>';
 
-    const related = PRODUCTS
-      .filter(item => item.category === product.category && item.id !== product.id)
-      .sort(sortPopular)
-      .slice(0, 4);
+    const groupIds = new Set(members.map(member => member.id));
+    const related = collapseProducts(
+      PRODUCTS.filter(item => item.category === product.category && !groupIds.has(item.id))
+    ).sort((a, b) => sortPopular(a.product, b.product)).slice(0, 4);
+
+    const variantHTML = members.length > 1 ? `
+      <div class="product-variants">
+        <div class="product-variants-head">
+          <span class="product-variants-label">${plural(members.length, 'Вариант', 'Варианты', 'Варианты')} · ${members.length} ${plural(members.length, 'размер', 'размера', 'размеров')}</span>
+          <span class="product-variants-current">Выбран: ${escapeHtml(product.variantLabel || '')}</span>
+        </div>
+        <div class="variant-options">
+          ${members.map(member => {
+            const active = member.id === product.id;
+            const memberPrice = member.price > 0 ? fmtPrice(member.price) : 'Цена по запросу';
+            const out = (Number(member.stock) || 0) <= 0;
+            return `<button type="button" class="variant-option ${active ? 'active' : ''} ${out ? 'is-out' : ''}" data-select-variant="${member.id}" aria-pressed="${active}">
+              <span class="variant-option-label">${escapeHtml(member.variantLabel || member.title)}</span>
+              <span class="variant-option-price">${memberPrice}${out ? ' · нет в наличии' : ''}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>` : '';
 
     const buyHTML = product.stock > 0 && product.price > 0
       ? `<div class="product-buy">
@@ -455,8 +757,9 @@
           </div>
         </div>
         <div class="product-info">
-          <div class="product-eyebrow">${escapeHtml(product.category)}</div>
+          <div class="product-eyebrow">${escapeHtml(product.category)}${product.subcategory ? ' · ' + escapeHtml(product.subcategory) : ''}</div>
           <h1 class="product-title-lg">${escapeHtml(product.title)}</h1>
+          ${variantHTML}
           <div class="product-price-row">
             <span class="price-current price-lg">${price}</span>
           </div>
@@ -607,8 +910,8 @@
               <img src="${item.image}" alt="${escapeHtml(item.title)}">
             </a>
             <div class="cart-item-main">
-              <a class="cart-item-title" href="#" data-open-product="${item.id}">${escapeHtml(item.title)}</a>
-              <div class="cart-item-meta">${escapeHtml(item.category)}${item.sku ? ' · Арт. ' + escapeHtml(item.sku) : ''}</div>
+              <a class="cart-item-title" href="#" data-open-product="${item.id}">${escapeHtml(displayTitle(item))}</a>
+              <div class="cart-item-meta">${escapeHtml(item.category)}${item.subcategory ? ' · ' + escapeHtml(item.subcategory) : ''}${item.sku ? ' · Арт. ' + escapeHtml(item.sku) : ''}</div>
               <div class="cart-item-controls">
                 <div class="qty-control">
                   <button type="button" class="qty-btn" data-cart-dec="${item.id}" aria-label="Уменьшить">−</button>
@@ -652,7 +955,7 @@
       wrap.innerHTML = items.map(item => `
         <div class="checkout-item">
           <div>
-            <div class="checkout-item-name">${escapeHtml(item.title)}</div>
+            <div class="checkout-item-name">${escapeHtml(displayTitle(item))}</div>
             <div class="checkout-item-qty">${item.qty} ${escapeHtml(item.unit)}</div>
           </div>
           <div class="checkout-item-price">${fmtPrice(item.lineTotal)}</div>
@@ -705,7 +1008,7 @@
       email,
       comment,
       total: cartTotal(),
-      items: items.map(item => ({ id: item.id, title: item.title, price: item.price, qty: item.qty }))
+      items: items.map(item => ({ id: item.id, title: displayTitle(item), price: item.price, qty: item.qty }))
     };
 
     state.orders.unshift(order);
@@ -814,7 +1117,7 @@
       root.innerHTML = '<p class="muted">В избранном пока пусто. Нажмите на сердечко в карточке товара.</p>';
       return;
     }
-    root.innerHTML = `<div class="products-grid products-grid-favorites">${items.map(productCardHTML).join('')}</div>`;
+    root.innerHTML = `<div class="products-grid products-grid-favorites">${items.map(product => productCardHTML(makeCardItem(product))).join('')}</div>`;
   }
 
   // ---------- Info ----------
@@ -869,6 +1172,30 @@
   // ---------- Events ----------
   function bindEvents() {
     document.addEventListener('click', (event) => {
+      if (!event.target.closest('.catnav') && !event.target.closest('#burgerBtn')) {
+        closeMegaMenu();
+        const catnav = qs('.catnav');
+        if (catnav && catnav.classList.contains('open')) {
+          catnav.classList.remove('open');
+          const burger = $('burgerBtn');
+          if (burger) burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      const megaCatBtn = event.target.closest('[data-mega-cat-btn]');
+      if (megaCatBtn) {
+        event.preventDefault();
+        chooseCategory(megaCatBtn.getAttribute('data-mega-cat-btn'), 'all');
+        return;
+      }
+
+      const subChip = event.target.closest('[data-sub-chip]');
+      if (subChip) {
+        event.preventDefault();
+        chooseSubcategory(subChip.getAttribute('data-sub-chip'));
+        return;
+      }
+
       const nav = event.target.closest('[data-nav]');
       if (nav) {
         event.preventDefault();
@@ -885,7 +1212,7 @@
       const categoryButton = event.target.closest('[data-cat]');
       if (categoryButton) {
         event.preventDefault();
-        chooseCategory(categoryButton.getAttribute('data-cat'));
+        chooseCategory(categoryButton.getAttribute('data-cat'), categoryButton.getAttribute('data-sub') || 'all');
         return;
       }
 
@@ -906,7 +1233,18 @@
       const tile = event.target.closest('[data-tile-cat]');
       if (tile) {
         event.preventDefault();
-        chooseCategory(tile.getAttribute('data-tile-cat'));
+        chooseCategory(tile.getAttribute('data-tile-cat'), 'all');
+        return;
+      }
+
+      const selectVariant = event.target.closest('[data-select-variant]');
+      if (selectVariant) {
+        event.preventDefault();
+        const id = Number(selectVariant.getAttribute('data-select-variant'));
+        if (PRODUCT_BY_ID.has(id)) {
+          state.activeProductId = id;
+          renderProductPage();
+        }
         return;
       }
 
@@ -1017,9 +1355,20 @@
       }
     });
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMobileMenus();
+      }
+    });
+
     const doSearch = () => {
       state.query = $('searchInput').value.trim();
+      state.category = 'all';
+      state.subcategory = 'all';
       state.page = 1;
+      syncCategorySelect();
+      syncSubcategorySelect();
+      renderCategoryNav();
       showView('home');
       scrollToCatalog();
     };
@@ -1030,6 +1379,37 @@
         doSearch();
       }
     });
+
+    const megaToggle = $('megaToggle');
+    if (megaToggle) {
+      megaToggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const catnav = qs('.catnav');
+        const mega = $('megaMenu');
+        if (!mega) return;
+        const open = !(catnav && catnav.classList.contains('mega-open'));
+        if (open && CATEGORIES.includes(state.category)) {
+          setMegaCategory(state.category);
+        }
+        if (catnav) catnav.classList.toggle('mega-open', open);
+        mega.classList.toggle('open', open);
+        megaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    const mega = $('megaMenu');
+    if (mega) {
+      mega.addEventListener('mouseover', (event) => {
+        if (!window.matchMedia('(min-width: 861px)').matches) return;
+        const btn = event.target.closest('[data-mega-cat-btn]');
+        if (btn) setMegaCategory(btn.getAttribute('data-mega-cat-btn'));
+      });
+      mega.addEventListener('focusin', (event) => {
+        const btn = event.target.closest('[data-mega-cat-btn]');
+        if (btn) setMegaCategory(btn.getAttribute('data-mega-cat-btn'));
+      });
+    }
 
     $('catalogToggle').addEventListener('click', () => {
       showView('home');
@@ -1044,8 +1424,14 @@
       showView('home');
       scrollToCatalog();
     });
-    $('burgerBtn').addEventListener('click', () => qs('.catnav').classList.toggle('open'));
-    $('categoryNav').addEventListener('scroll', updateCatnavFade, { passive: true });
+    $('burgerBtn').addEventListener('click', (event) => {
+      event.preventDefault();
+      const catnav = qs('.catnav');
+      if (!catnav) return;
+      const opened = catnav.classList.toggle('open');
+      $('burgerBtn').setAttribute('aria-expanded', opened ? 'true' : 'false');
+      if (opened) closeMegaMenu();
+    });
 
     $('applyFiltersBtn').addEventListener('click', () => {
       applyFiltersFromUI();
@@ -1063,11 +1449,45 @@
       renderProducts();
     });
     $('filterCategory').addEventListener('change', () => {
-      state.category = $('filterCategory').value;
+      state.category = $('filterCategory').value || 'all';
+      if (!CATEGORIES.includes(state.category)) state.category = 'all';
+      state.subcategory = 'all';
       state.page = 1;
+      syncSubcategorySelect();
+      renderSubcategoryChips();
       renderCategoryNav();
       renderProducts();
     });
+    const subSelect = $('filterSubcategory');
+    if (subSelect) {
+      subSelect.addEventListener('change', () => {
+        if (state.category === 'all') {
+          const value = subSelect.value || 'all';
+          if (value !== 'all' && value.includes('|||')) {
+            const parts = value.split('|||');
+            state.category = parts[0];
+            state.subcategory = parts[1] || 'all';
+            state.page = 1;
+            syncCategorySelect();
+            syncSubcategorySelect();
+            renderSubcategoryChips();
+            renderCategoryNav();
+            renderProducts();
+            scrollToCatalog();
+          } else {
+            state.subcategory = 'all';
+            state.page = 1;
+            renderProducts();
+          }
+        } else {
+          state.subcategory = subSelect.value || 'all';
+          state.page = 1;
+          renderSubcategoryChips();
+          renderCategoryNav();
+          renderProducts();
+        }
+      });
+    }
 
     $('mobileFiltersBtn').addEventListener('click', openFiltersDrawer);
     $('drawerOverlay').addEventListener('click', closeMobileMenus);
@@ -1096,16 +1516,34 @@
   }
 
   function applyFiltersFromUI() {
-    state.category = $('filterCategory').value || 'all';
+    const categoryValue = $('filterCategory').value || 'all';
+    const subValue = $('filterSubcategory') ? $('filterSubcategory').value || 'all' : 'all';
+    if (categoryValue === 'all') {
+      if (subValue !== 'all' && subValue.includes('|||')) {
+        const [category, subcategory] = subValue.split('|||');
+        state.category = category;
+        state.subcategory = subcategory || 'all';
+      } else {
+        state.category = 'all';
+        state.subcategory = 'all';
+      }
+    } else {
+      state.category = categoryValue;
+      state.subcategory = subValue && subValue !== 'all' ? subValue : 'all';
+    }
     state.minPrice = $('priceMin').value === '' ? null : Number($('priceMin').value);
     state.maxPrice = $('priceMax').value === '' ? null : Number($('priceMax').value);
     state.inStockOnly = $('filterInStock').checked;
     state.page = 1;
+    syncCategorySelect();
+    syncSubcategorySelect();
+    renderSubcategoryChips();
     renderCategoryNav();
   }
 
   function resetFilters() {
     state.category = 'all';
+    state.subcategory = 'all';
     state.query = '';
     state.minPrice = null;
     state.maxPrice = null;
@@ -1114,10 +1552,14 @@
     state.page = 1;
     $('searchInput').value = '';
     $('filterCategory').value = 'all';
+    if ($('filterSubcategory')) $('filterSubcategory').value = 'all';
     $('priceMin').value = '';
     $('priceMax').value = '';
     $('filterInStock').checked = false;
     $('sortSelect').value = 'popular';
+    syncCategorySelect();
+    syncSubcategorySelect();
+    renderSubcategoryChips();
     renderCategoryNav();
     renderProducts();
   }
@@ -1133,6 +1575,7 @@
     if (state.view === 'home') {
       renderCategoryNav();
       syncCategorySelect();
+      syncSubcategorySelect();
       renderProducts();
     } else if (state.view === 'product') {
       renderCategoryNav();
@@ -1163,6 +1606,8 @@
     }
     bindEvents();
     syncCategorySelect();
+    syncSubcategorySelect();
+    renderCategoryNav();
     renderCartBadge();
     render();
   }

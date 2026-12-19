@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5a1e2b">
-  <title>Домашний очаг — посуда и кухонные аксессуары</title>
-  <meta name="description" content="Домашний очаг — посуда, кухонные аксессуары и товары для дома. Самовывоз и доставка по Абхазии, оплата при получении в рублях.">
+  <title>Домашний очаг — посуда, техника и товары для дома</title>
+  <meta name="description" content="Домашний очаг — посуда, кухонные аксессуары, крупная техника и товары для дома. Более 6000 товаров. Самовывоз и доставка по Абхазии, оплата при получении в рублях.">
   <link rel="icon" href="assets/logo-hearth.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-name">Домашний очаг</span>
-          <span class="brand-tagline">посуда и кухонные аксессуары</span>
+          <span class="brand-tagline">посуда, техника и товары для дома</span>
         </span>
       </a>
 
@@ -71,9 +71,16 @@
       </nav>
     </div>
 
-    <!-- Category nav -->
-    <div class="catnav">
-      <div class="container catnav-inner" id="categoryNav"></div>
+    <!-- Category nav / mega menu -->
+    <div class="catnav" id="catnav">
+      <div class="container catnav-inner">
+        <div class="catnav-links" id="categoryNav"></div>
+        <button type="button" class="catnav-more" id="megaToggle" aria-expanded="false" aria-controls="megaMenu">
+          Все разделы
+          <svg class="catnav-more-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="mega-panel" id="megaMenu" aria-label="Все разделы каталога"></div>
     </div>
   </header>
 
@@ -86,14 +93,14 @@
           <div class="hero-text">
             <p class="hero-kicker"><span class="kicker-line"></span> Ахәышҭаара · Домашний очаг</p>
             <h1>Посуда и уют<br>для вашего <em>дома</em></h1>
-            <p class="hero-sub">Тарелки, кастрюли, чайники и кухонные мелочи, которые делают дом теплее. Более 6000 товаров в наличии — выбирайте и заказывайте онлайн.</p>
+            <p class="hero-sub">Посуда, кухонные мелочи, крупная техника и товары для дома — всё, что делает быт теплее. Более 6000 товаров в наличии: выбирайте размер, добавляйте в корзину и заказывайте онлайн.</p>
             <div class="hero-cta">
               <button class="btn btn-primary btn-lg-inline" id="heroCatalogBtn">Перейти в каталог</button>
               <span class="hero-note">Самовывоз · Доставка<br>Оплата при получении</span>
             </div>
             <div class="hero-stats">
               <div><strong>6000+</strong><span>товаров</span></div>
-              <div><strong>14</strong><span>категорий товаров</span></div>
+              <div><strong>18</strong><span>разделов каталога</span></div>
               <div><strong>₽</strong><span>оплата при получении</span></div>
             </div>
           </div>
@@ -139,21 +146,29 @@
       <!-- Category tiles -->
       <div class="container">
         <div class="tiles" id="categoryTiles">
+          <a class="tile tile-featured" href="#" data-tile-cat="Крупная техника">
+            <span class="tile-media"><img src="assets/products/appliance.svg" alt="Крупная техника" loading="lazy"></span>
+            <span class="tile-body"><strong>Крупная техника</strong><span>Холодильники, стиральные машины, ТВ</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Техника для дома">
+            <span class="tile-media"><img src="assets/products/kettle.svg" alt="Техника для дома" loading="lazy"></span>
+            <span class="tile-body"><strong>Техника для дома</strong><span>Кухонная техника, пылесосы, климат</span></span>
+          </a>
           <a class="tile" href="#" data-tile-cat="Посуда и сервировка">
             <span class="tile-media"><img src="assets/products/plates.svg" alt="Посуда и сервировка" loading="lazy"></span>
-            <span class="tile-body"><strong>Посуда и сервировка</strong><span>Сервировка на каждый день</span></span>
+            <span class="tile-body"><strong>Посуда и сервировка</strong><span>Тарелки, чашки, бокалы, сервизы</span></span>
           </a>
           <a class="tile" href="#" data-tile-cat="Кастрюли и сковороды">
             <span class="tile-media"><img src="assets/products/pots.svg" alt="Кастрюли и сковороды" loading="lazy"></span>
-            <span class="tile-body"><strong>Кастрюли и сковороды</strong><span>Для дома и большой кухни</span></span>
+            <span class="tile-body"><strong>Кастрюли и сковороды</strong><span>Кастрюли, сковороды, казаны</span></span>
           </a>
           <a class="tile" href="#" data-tile-cat="Кухонные принадлежности">
             <span class="tile-media"><img src="assets/products/utensils.svg" alt="Кухонные принадлежности" loading="lazy"></span>
-            <span class="tile-body"><strong>Кухонные принадлежности</strong><span>Всё, что нужно под рукой</span></span>
+            <span class="tile-body"><strong>Кухонные принадлежности</strong><span>Ножи, тёрки, формы, мелочи</span></span>
           </a>
           <a class="tile" href="#" data-tile-cat="Хранение и порядок">
             <span class="tile-media"><img src="assets/products/storage.svg" alt="Хранение и порядок" loading="lazy"></span>
-            <span class="tile-body"><strong>Хранение и порядок</strong><span>Контейнеры, банки, корзины</span></span>
+            <span class="tile-body"><strong>Хранение и порядок</strong><span>Контейнеры, банки, органайзеры</span></span>
           </a>
           <a class="tile" href="#" data-tile-cat="Текстиль и уют">
             <span class="tile-media"><img src="assets/products/towels.svg" alt="Текстиль и уют" loading="lazy"></span>
@@ -165,11 +180,19 @@
           </a>
           <a class="tile" href="#" data-tile-cat="Электрика и свет">
             <span class="tile-media"><img src="assets/products/bulbs.svg" alt="Электрика и свет" loading="lazy"></span>
-            <span class="tile-body"><strong>Электрика и свет</strong><span>Лампы и светильники</span></span>
+            <span class="tile-body"><strong>Электрика и свет</strong><span>Лампы, светильники, удлинители</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Инструменты и крепёж">
+            <span class="tile-media"><img src="assets/products/tools.svg" alt="Инструменты и крепёж" loading="lazy"></span>
+            <span class="tile-body"><strong>Инструменты и крепёж</strong><span>Ручной инструмент, крепёж, сантехника</span></span>
+          </a>
+          <a class="tile" href="#" data-tile-cat="Красота и здоровье">
+            <span class="tile-media"><img src="assets/products/soap.svg" alt="Красота и здоровье" loading="lazy"></span>
+            <span class="tile-body"><strong>Красота и здоровье</strong><span>Уход, гигиена, аптечка</span></span>
           </a>
           <a class="tile" href="#" data-tile-cat="Уборка и гигиена">
             <span class="tile-media"><img src="assets/products/cleaning.svg" alt="Уборка и гигиена" loading="lazy"></span>
-            <span class="tile-body"><strong>Уборка и гигиена</strong><span>Для чистоты в доме</span></span>
+            <span class="tile-body"><strong>Уборка и гигиена</strong><span>Уборочный инвентарь и средства</span></span>
           </a>
         </div>
       </div>
@@ -180,7 +203,7 @@
           <div class="section-head">
             <div>
               <p class="section-kicker">Каталог</p>
-              <h2 id="catalogTitle">Популярные товары</h2>
+              <h2 id="catalogTitle">Витрина магазина</h2>
             </div>
             <p class="section-count"><span id="productCount">0</span> <span id="productCountWord">товаров</span></p>
           </div>
@@ -200,6 +223,13 @@
               </div>
 
               <div class="filter-block">
+                <label class="filter-label" for="filterSubcategory">Подраздел</label>
+                <select id="filterSubcategory" class="filter-select">
+                  <option value="all">Все подразделы</option>
+                </select>
+              </div>
+
+              <div class="filter-block">
                 <p class="filter-label">Цена, ₽</p>
                 <div class="price-inputs">
                   <input type="number" id="priceMin" class="filter-input" placeholder="от" min="0">
@@ -215,10 +245,11 @@
               </div>
 
               <button class="btn btn-primary btn-full" id="applyFiltersBtn">Показать</button>
-              <p class="filters-note">Фильтры помогают быстро найти нужный товар по категории, цене и наличию.</p>
+              <p class="filters-note">Фильтры помогают быстро найти нужный товар по разделу, подразделу, цене и наличию.</p>
             </aside>
 
             <div class="catalog-main">
+              <div class="subchips" id="subcategoryChips"></div>
               <div class="catalog-toolbar">
                 <button class="filters-mobile-btn" id="mobileFiltersBtn">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -252,11 +283,12 @@
           <div class="about-text">
             <p class="section-kicker">О магазине</p>
             <h2>Домашний очаг — это про тепло</h2>
-            <p>«Ахәышҭаара» переводится как «Домашний очаг». Мы собрали посуду и кухонные аксессуары, с которыми готовить и накрывать на стол приятно каждый день.</p>
+            <p>«Ахәышҭаара» переводится как «Домашний очаг». Мы собрали посуду, кухонные аксессуары, технику и товары для дома, с которыми готовить, убирать и обустраивать быт приятно каждый день.</p>
             <ul class="about-list">
-              <li>Более 6000 позиций: от тарелок и бокалов до кастрюль и мелочей.</li>
+              <li>Более 6000 позиций в 18 разделах: от тарелок и бокалов до крупной техники, инструментов и товаров для дачи.</li>
+              <li>Одинаковые товары разных размеров собраны в одну карточку — размер и цена переключаются на странице товара.</li>
               <li>Самовывоз и доставка, оплата при получении.</li>
-              <li>Поможем подобрать комплект под ваш стол и кухню.</li>
+              <li>Поможем подобрать комплект под ваш стол, кухню и дом.</li>
             </ul>
             <button class="btn btn-outline" id="aboutCatalogBtn">Смотреть каталог</button>
           </div>

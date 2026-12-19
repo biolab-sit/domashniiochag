@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { CATEGORIES, classify } = require('./taxonomy');
 
 const root = path.join(__dirname, '..');
 const csvPath = path.join(root, 'assortment.csv');
@@ -53,67 +54,6 @@ function cleanTitle(t) {
     .trim();
 }
 
-const categories = [
-  'Посуда и сервировка',
-  'Кастрюли и сковороды',
-  'Кухонные принадлежности',
-  'Хранение и порядок',
-  'Текстиль и уют',
-  'Уборка и гигиена',
-  'Инструменты и крепёж',
-  'Электрика и свет',
-  'Сад и растения',
-  'Техника для дома',
-  'Канцелярия и творчество',
-  'Авто и отдых',
-  'Декор и интерьер',
-  'Разное'
-];
-
-const rules = [
-  { name: 'Авто и отдых', k: ['автомобил','авто','шторк','домкрат','трос','руль','шин ','мангал','шампур','уголь','палатк','спальник','термос','туризм','рыбалк','барбекю','пикник','надувн','велосипед','самокат','санки','батут','шезлонг','зонт','ароматизатор'] },
-  { name: 'Канцелярия и творчество', k: ['тетрад','ручк','карандаш','блокнот','папк','краск','кист','пластилин','альбом','дневник','файл','маркер','стерк','ластик','линейк','точилка','пенал','картон','гуаш','акварел','творч','клей-карандаш','кнопк','скрепк','дырокол','степлер','конверт','открытк','ежедневник','наклейк','фломастер','бумаг'] },
-  { name: 'Техника для дома', k: ['холодильник','морозильн','ларь','микроволнов','мультиварк','кофеварк','блендер','миксер','тостер','утюг','пылесос','вентилятор','обогревател','приемник','телевизор','стиральн','техника','фен','электрочайник','чайник электр','мясорубка электр','соковыжималка','кофемолка','машинка д/стриж','весы торгов','весы электр','выпрямитель','плойка','сушилка д/обуви','мухобойка','швейная'] },
-  { name: 'Электрика и свет', k: ['лампочк','лампа','светильник','батарейк','аккумулятор','удлинител','провод','кабел','розетк','выключател','адаптер','зарядн','фонар','гирлянд','электр','патрон','абажур','люстр','торшер','тройник','переходник','кронштейн','стабилизатор','щиток'] },
-  { name: 'Инструменты и крепёж', k: ['отвертк','ключ','молоток','плоскогубц','кусачк','пила','напильник','сверл','шуруп','саморез','гвозд','дюбел','замок','петл','рулетк','уровень','стремянк','лестниц','изолент','стяжк','крепеж','гайк','болт','шайб','анкер','инструмент','стаместк','рубанок','точил','метчик','тиск','клеев','клей','клейк','лента','скотч','шпаклевк','герметик','монтажн'] },
-  { name: 'Сад и растения', k: ['кашпо','вазон','грунт','удобрен','семена','лейк','садов','растен','цветочн','опрыскиват','теплиц','грабл','секатор','газон','шланг','полив','рассад'] },
-  { name: 'Уборка и гигиена', k: ['швабр','щетк','веник','совок','тряпк','микрофибр','губк','мусор','чистящ','моющ','порошок','гель','мыло','освежител','пятновывод','антистатик','перчатк','стирк','отбелив','ватн','диски','бритв','шампун','зубн','крем','дезодорант','расческ','пемза','мочалк','ерш','туалетн','бумаг туалет','горшок дет','ванночк'] },
-  { name: 'Текстиль и уют', k: ['полотенц','скатерт','клеенк','штор','покрывал','плед','коврик','постель','наволочк','простын','одеял','подушк','матрас','ткан','портьер','гардин','прихватк','рукавиц','фартук','халат','белье','салфетк'] },
-  { name: 'Хранение и порядок', k: ['контейнер','банк','хранен','органайзер','корзин','ящик','вешалк','крючок','полк','держател','подставк','этажерк','сетк','мешок','мешк','вакуумн','обувниц','ключниц','лоток','кассет','распределител','чехол','пакет','сумка','короб','емкость','таз','ведро','прищепк'] },
-  { name: 'Кастрюли и сковороды', k: ['кастрюл','сковород','сотейник','ковш','вок','жаровн','утятниц','казан','пароварк','котел','противень','дуршлаг','сито','чугун','крышк'] },
-  { name: 'Кухонные принадлежности', k: ['нож','доск','лопатк','половник','шумовк','венчик','терк','открывашк','штопор','ножниц','выпечк','запекан','скалк','мерн','весы','таймер','овощечистк','пресс','мясорубк','кондитер','силикон','фольг','пленк','пергамент','пакет д/запек','кухонн','кулинар','соковыжималк','яблокорезк','косточкоотдел','консервн','поварск','ложк','вилк','прибор','щипц','картофелемялк','мельниц','турка','форма','крышк'] },
-  { name: 'Посуда и сервировка', k: ['тарелк','блюдо','блюдц','салатник','менажн','селедочн','чашк','кружк','стакан','бокал','рюмк','фужер','стопк','пиал','графин','кувшин','чайник','кофейн','сахарниц','молочник','соусник','супниц','сервиз','поднос','масленк','сырниц','салфетниц','пепельниц','яйцо','набор посуд','посуда'] },
-  { name: 'Декор и интерьер', k: ['ваза','картина','свеч','рамк','зеркало','статуэтк','часы','декор','постер','искусственн','панно','шкатулк','подсвечник','фоторамк','обои','диффузор','попурри'] }
-];
-
-function classify(title) {
-  const t = ' ' + title.toLowerCase().replace(/ё/g, 'е') + ' ';
-  if (/горшок\s+дет|детск\w*\s+горшок/.test(t)) return 'Уборка и гигиена';
-  if (/клей-карандаш|клей\s+канц/.test(t)) return 'Канцелярия и творчество';
-  if (/клейк\w*\s+лент|лента\s+клейк|изолент|скотч/.test(t)) return 'Инструменты и крепёж';
-  if (/салфетк\w*\s+микрофибр|микрофибр\w*\s+салфетк/.test(t)) return 'Уборка и гигиена';
-  if (/салфетк/.test(t)) return 'Текстиль и уют';
-  if (/часы/.test(t)) return 'Декор и интерьер';
-  if (/зеркал/.test(t)) return 'Декор и интерьер';
-  if (/ваз[аеуы]/.test(t) || /подсвечник/.test(t) || /свеч/.test(t)) return 'Декор и интерьер';
-  if (/светильник|люстр|торшер|лампочк|бра\s/.test(t)) return 'Электрика и свет';
-  if (/доск\w*\s+раздел|раздел\w*\s+доск|терк[а-я]*|овощерезк|ножеточк|кухонн\w*\s+нож/.test(t)) return 'Кухонные принадлежности';
-  if (/ковш|кастрюл|сковород|сотейник|казан|вок|жаровн|утятниц|пароварк/.test(t)) return 'Кастрюли и сковороды';
-  if (/^крышк|^\s*крышк/.test(t)) {
-    if (/хранен|банк|контейнер/.test(t)) return 'Хранение и порядок';
-    return 'Кастрюли и сковороды';
-  }
-  let best = 'Разное', bestScore = 0, bestIdx = 99;
-  rules.forEach((rule, ri) => {
-    let score = 0;
-    for (const k of rule.k) {
-      if (t.includes(k)) score += Math.max(1, Math.min(3, Math.round(k.length / 4)));
-    }
-    if (score > bestScore) { bestScore = score; best = rule.name; bestIdx = ri; }
-  });
-  return bestScore >= 1 ? best : 'Разное';
-}
-
 const brandStop = new Set([
   'Набор','НАБОР','Контейнер','Кашпо','Чайник','Форма','Кружка','Нож','Вешалка','Сковорода','Утюг','Кастрюля','Н-р','Ваза','Стакан','Крышка','Элемент','Фонарь','Белье','Бельё','Подставка','Блендер','Коврик','Доска','ДОСКА','Фен','Сушилка','Миска','Ведро','Салатник','Весы','Корзина','Блюдо','БЛЮДО','Крючок','Чехол','Лента','Таз','Кувшин','Лампа','Банка','Щетка','Аккумулятор','Казан','Емкость','ЕМКОСТЬ','Тарелка','Свеча','Губка','Корзинка','Насадка','Пакет','Пакеты','Пылесос','Решетка','Сито','Турка','Ящик','Кофемолка','Лейка','Плитка','Удлинитель','Часы','Щипцы','Зеркало','Переходник','Пленка','Салфетка','Сахарница','Бокал','Держатель','Кронштейн','Масленка','Патрон','Подсвечник','Вентилятор','Диффузор','Замок','Коробка','Морозильный','Ножницы','Пепельница','Прищепки','Салфетница','Ложка','Кружки','Тарелки','Ножи','Формы','Контейнеры','Наборы','Сковороды','Кастрюли'
 ]);
@@ -139,17 +79,18 @@ const imageIndex = Object.fromEntries(imageKeys.map((k, i) => [k, i]));
 function imagesFor(category, title) {
   const t = title.toLowerCase();
   switch (category) {
+    case 'Крупная техника':
+      return ['appliance','kettle'];
     case 'Посуда и сервировка':
       if (t.includes('чайник') || t.includes('кофейн')) return ['teapot','kettle'];
-      if (t.includes('бокал') || t.includes('рюмк') || t.includes('фужер') || t.includes('вино')) return ['wine','glasses'];
-      if (t.includes('стакан')) return ['glasses','wine'];
+      if (t.includes('бокал') || t.includes('рюмк') || t.includes('фужер') || t.includes('вино') || t.includes('штоф') || t.includes('декантер')) return ['wine','glasses'];
+      if (t.includes('стакан') || t.includes('стопк')) return ['glasses','wine'];
       if (t.includes('чашк') || t.includes('кружк')) return ['cups','teapot'];
-      if (t.includes('салатник') || t.includes('менажн')) return ['bowls','plates'];
-      if (t.includes('блюдо') || t.includes('селедочн')) return ['plates','bowls'];
-      if (t.includes('тарелк')) return ['plates','table'];
+      if (t.includes('салатник') || t.includes('миска') || t.includes('пиала')) return ['bowls','plates'];
+      if (t.includes('блюдо') || t.includes('селедочн') || t.includes('тарелк')) return ['plates','table'];
       return ['table','plates','bowls','cups'];
     case 'Кастрюли и сковороды':
-      return t.includes('сковород') || t.includes('вок') ? ['pan','pots'] : ['pots','pan','baking'];
+      return t.includes('сковород') || t.includes('вок') || t.includes('казан') || t.includes('жаровн') ? ['pan','pots'] : ['pots','pan','baking'];
     case 'Кухонные принадлежности':
       if (t.includes('доск')) return ['board','utensils'];
       if (t.includes('дуршлаг') || t.includes('сито')) return ['colander','utensils'];
@@ -168,10 +109,12 @@ function imagesFor(category, title) {
       if (t.includes('мыло') || t.includes('дозатор') || t.includes('ванн')) return ['soap','cleaning'];
       if (t.includes('полотенц')) return ['towels','textile'];
       return ['cleaning','soap'];
+    case 'Красота и здоровье':
+      return ['soap','towels'];
     case 'Инструменты и крепёж':
       return ['tools','board'];
     case 'Электрика и свет':
-      if (t.includes('ламп') || t.includes('светильник') || t.includes('люстр') || t.includes('торшер')) return ['bulbs','appliance'];
+      if (t.includes('ламп') || t.includes('светильник') || t.includes('люстр') || t.includes('торшер') || t.includes('лент')) return ['bulbs','appliance'];
       return ['bulbs','tools'];
     case 'Сад и растения':
       if (t.includes('шланг') || t.includes('лейк')) return ['garden','tools'];
@@ -182,6 +125,10 @@ function imagesFor(category, title) {
     case 'Канцелярия и творчество':
       if (t.includes('игруш') || t.includes('шахмат')) return ['toys','stationery'];
       return ['stationery','toys'];
+    case 'Игрушки и детские товары':
+      return ['toys','stationery'];
+    case 'Одежда и аксессуары':
+      return ['textile','towels'];
     case 'Авто и отдых':
       if (t.includes('мангал') || t.includes('шампур') || t.includes('пикник')) return ['disposable','basket','auto'];
       return ['auto','basket','disposable'];
@@ -189,6 +136,8 @@ function imagesFor(category, title) {
       if (t.includes('свеч') || t.includes('подсвечник')) return ['candle','vase'];
       if (t.includes('зеркало')) return ['mirror','vase'];
       return ['vase','mirror','candle'];
+    case 'Зоотовары':
+      return ['basket','toys'];
     default:
       return ['basket','table','storage','utensils'];
   }
@@ -234,9 +183,14 @@ const featuredPatterns = [
   'Салфетка'
 ];
 
+// Служебные строки из выгрузки: не показываем в каталоге, но id-счётчик
+// продолжаем вести по тем же правилам, чтобы не сломать привязку фото.
+const SERVICE_RE = /^(излишки|корректировка документов.*|крах ссд|распродажа по \d+ руб\.?)$/i;
+
 const products = [];
 let id = 0;
 const counts = {};
+const subCounts = {};
 const brandCounts = {};
 const featuredUsed = new Set();
 
@@ -251,7 +205,9 @@ for (const r of rows) {
   if (price <= 0 && stock <= 0) continue;
 
   id += 1;
-  const category = classify(title);
+  if (SERVICE_RE.test(title)) continue;
+
+  const { category, subcategory } = classify(title);
   const brand = extractBrand(title);
   const sku = String(r[idx.sku] || '').trim();
   const unit = String(r[idx.unit] || '').trim() || 'шт';
@@ -271,25 +227,106 @@ for (const r of rows) {
   }
 
   products.push({
-    id, title, brand, category,
+    id, title, brand, category, subcategory,
     price, stock, unit, sku,
     img, featured
   });
 
   counts[category] = (counts[category] || 0) + 1;
+  const subKey = category + ' / ' + subcategory;
+  subCounts[subKey] = (subCounts[subKey] || 0) + 1;
   brandCounts[brand] = (brandCounts[brand] || 0) + 1;
 }
 
+// ---------- Группировка одинаковых товаров разных размеров ----------
+// Из заголовка выделяем размерные токены (объём, диаметр, габариты, вес и т.п.),
+// а остальной текст считаем «базой» товара. Совпадающая база + бренд + раздел
+// + подраздел дают группу вариантов. Цвета, наборы, модели и бренды остаются в базе.
+const NUM_RE = '\\d+(?:[.,]\\d+)?';
+const UNIT_RE = '(?:мл|мкф|мм|см|кг|гр|л|м|г|вт|w|в|v|mah|дюйм[а-я]*|"|”|″)';
+const PRE_RE = '(?<![a-zа-я0-9])';
+const SIZE_RE = new RegExp(
+  '(?:' + PRE_RE + '[dhl]\\s*=?\\s*' + NUM_RE + '(?:\\s*[хx*×]\\s*' + NUM_RE + ')*\\s*' + UNIT_RE + '(?![а-яa-z]))' +
+  '|(?:' + PRE_RE + NUM_RE + '(?:\\s*' + UNIT_RE + ')?(?:\\s*[хx*×]\\s*' + NUM_RE + '(?:\\s*' + UNIT_RE + ')?){1,3}\\s*' + UNIT_RE + '(?![а-яa-z]))' +
+  '|(?:' + PRE_RE + NUM_RE + '\\s*' + UNIT_RE + '(?![а-яa-z]))',
+  'gi'
+);
+
+function sizeInfo(title) {
+  const matches = [];
+  SIZE_RE.lastIndex = 0;
+  let m;
+  while ((m = SIZE_RE.exec(title))) {
+    const token = m[0].replace(/\s+/g, ' ').trim().toLowerCase();
+    if (token) matches.push(token);
+    if (m[0].length === 0) SIZE_RE.lastIndex++;
+  }
+  let labels = [];
+  for (const token of matches) {
+    if (!labels.includes(token)) labels.push(token);
+  }
+  if (labels.length > 1) labels = labels.filter(token => !/^\d+(?:[.,]\d+)?"$/.test(token));
+  const base = title
+    .replace(SIZE_RE, ' # ')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[^a-zа-я0-9#]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { base, label: labels.join(' · ') };
+}
+
+function canonicalLabel(label) {
+  return label
+    .replace(/(\d),(\d+)/g, '$1.$2')
+    .replace(/(\d+)\.0+(?=\s*(?:мл|л|мм|см|м|кг|гр|г|вт|w|в|v|mah))/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const variantCandidates = new Map();
+for (const p of products) {
+  if (/гастроемкост|распродаж|брусок для заточки/i.test(p.title)) continue;
+  const info = sizeInfo(p.title);
+  if (!info.base || !info.label) continue;
+  // Не группируем то, что не имеет буквенного названия после удаления размеров.
+  if (!/[а-яa-z]{2}/.test(info.base)) continue;
+  const key = [p.brand, p.category, p.subcategory, info.base].join('|');
+  if (!variantCandidates.has(key)) variantCandidates.set(key, []);
+  variantCandidates.get(key).push({ product: p, label: info.label });
+}
+
+let groupId = 0;
+let groupedProducts = 0;
+let groupCount = 0;
+const groupReport = [];
+for (const [, list] of variantCandidates) {
+  if (list.length < 2 || list.length > 40) continue;
+  const labels = list.map(x => x.label);
+  if (new Set(labels.map(canonicalLabel)).size !== labels.length) continue;
+  groupId += 1;
+  groupCount += 1;
+  groupedProducts += list.length;
+  for (const { product, label } of list) {
+    product.groupId = groupId;
+    product.variantLabel = label;
+  }
+  groupReport.push({ groupId, size: list.length, key: [list[0].product.brand, list[0].product.category, list[0].product.subcategory, sizeInfo(list[0].product.title).base].join('|'), items: list.map(x => ({ id: x.product.id, sku: x.product.sku, label: x.label, title: x.product.title, price: x.product.price, stock: x.product.stock })) });
+}
+
 const imagesList = imageKeys.map(k => k);
+const taxonomyOut = CATEGORIES.map(c => ({ name: c.name, icon: c.icon, subs: c.subs }));
 const fileHeader = '/* Сгенерировано из assortment.csv — не редактировать вручную. */\n';
 const content = fileHeader +
   'window.DOMA_IMAGES = ' + JSON.stringify(imagesList) + ';\n' +
+  'window.DOMA_TAXONOMY = ' + JSON.stringify(taxonomyOut) + ';\n' +
   'window.DOMA_PRODUCTS = ' + JSON.stringify(products) + ';\n';
 
 fs.writeFileSync(outPath, content, 'utf8');
 
 const summaryLines = [];
 summaryLines.push('products ' + products.length);
+summaryLines.push('groups ' + groupCount + ', grouped products ' + groupedProducts);
 Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([c, v]) => summaryLines.push('cat ' + v + ' ' + c));
 featuredPatterns.forEach((pat, i) => {
   const n = products.filter(p => p.title.toLowerCase().includes(pat.toLowerCase()) && p.stock >= 1 && p.price >= 50).length;
@@ -297,8 +334,10 @@ featuredPatterns.forEach((pat, i) => {
 });
 products.filter(p => p.featured).sort((a, b) => a.featured - b.featured).forEach(p => summaryLines.push('featured ' + p.featured + ' | ' + p.id + ' | ' + p.price + ' | ' + p.stock + ' | ' + p.category + ' | ' + p.title));
 fs.writeFileSync(path.join(__dirname, 'summary.txt'), summaryLines.join('\n'), 'utf8');
+fs.writeFileSync(path.join(__dirname, 'variant-groups.json'), JSON.stringify(groupReport, null, 1), 'utf8');
 
 console.log('products ' + products.length);
 console.log('size ' + (Buffer.byteLength(content) / 1024).toFixed(0) + ' KB');
 console.log('categories ' + Object.keys(counts).length);
+console.log('groups ' + groupCount + ' / products ' + groupedProducts);
 console.log('featured ' + products.filter(p => p.featured).length);
