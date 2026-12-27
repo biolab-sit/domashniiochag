@@ -18,8 +18,10 @@
   5 служебных строк исключены) и таксономия `window.DOMA_TAXONOMY`. Не редактируется вручную.
 - `photos.data.js` — карта «id товара → файл фотографии» (генерируется скриптами).
 - `assets/` — фирменные файлы (`logo-hearth.png`, `logo-mark.png`, `pattern.png`,
-  `name-banner.jpg`), реальные фото товаров в `assets/photos/*.webp` и 33 иллюстрации
-  категорий в `assets/products/*.svg` (запасной вариант, если фото нет).
+  `name-banner.jpg`), реальные фото товаров в `assets/photos/*.webp`,
+  12 фотореалистичных обложек разделов в `assets/categories/*.webp` (800×600,
+  исходники в `assets/categories/src/`, атрибуция в `assets/categories/CREDITS.md`)
+  и 33 иллюстрации категорий в `assets/products/*.svg` (запасной вариант, если фото нет).
 - `assortment.xls` / `assortment.xlsx` / `assortment.csv` — исходный ассортимент и его
   преобразованные копии.
 - `tools/` — генераторы данных, таксономия и скрипты пайплайна фотографий.
@@ -86,6 +88,23 @@ SKU из микроразметки); Гала-Центр (galacentre.ru, по �
 `tools/match-market.js`, `tools/apply-market.js`; карты совпадений —
 `tools/photo-map.json`, `tools/centek-map.json`, `tools/lara-map.json`,
 `tools/lefard-map.json`, `tools/galacentre-map.json`, `tools/market-map.json`.
+
+### Обложки разделов на главной
+
+12 плиток категорий на главной показывают фотореалистичные обложки
+`assets/categories/<slug>.webp` (800×600, WebP). Это **иллюстрации категорий**,
+а не фотографии конкретных товаров: 11 обложек собраны из стоковых фотографий
+Wikimedia Commons на свободных лицензиях (CC0, CC BY 2.0, CC BY-SA 4.0, CC BY-SA 2.0),
+раздел «Декор и интерьер» — из собственного фото каталога (ваза с цветами).
+Авторы, лицензии и ссылки на исходники перечислены в
+`assets/categories/CREDITS.md`; под плитками на главной есть примечание со ссылкой
+на этот файл.
+
+Исходники лежат в `assets/categories/src/`, обложки пересобираются командой:
+
+```bash
+node tools/make-category-covers.js  # src/* -> assets/categories/*.webp 800×600
+```
 
 ## Демо-режим
 
