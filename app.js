@@ -87,14 +87,25 @@
   }
   function buildSearchIndex(product) {
     const searchText = normalizeSearch([product.title, product.brand, product.category, product.subcategory, product.sku, product.variantLabel].join(' '));
+    const tokens = tokenizeSearch(searchText);
     const stems = new Map();
-    for (const token of tokenizeSearch(searchText)) {
+    for (const token of tokens) {
       if (SEARCH_STOP.has(token) || token.length < 2) continue;
       const isRaw = /[0-9]/.test(token) || /[a-z]/.test(token);
       const stem = isRaw ? token : stemSearchWord(token);
       if (!stems.has(stem)) stems.set(stem, { stem, short: !isRaw && stem.length < token.length });
     }
-    return { searchText, searchStems: Array.from(stems.values()) };
+    const compact = searchText.replace(/[^a-zа-я0-9]/g, '');
+    const skuCompactRaw = normalizeSearch(product.sku).replace(/[^a-zа-я0-9]/g, '');
+    const skuCompact = skuCompactRaw.replace(/^[оo](?=\d)/, '');
+    return {
+      searchText,
+      searchTokens: Array.from(new Set(tokens)),
+      searchCompact: compact,
+      skuCompact,
+      skuNumeric: /^\d+$/.test(skuCompact) ? skuCompact : '',
+      searchStems: Array.from(stems.values())
+    };
   }
   function parseSearchQuery(value) {
     const rawChecks = [];
@@ -104,12 +115,31 @@
       if (/[0-9]/.test(token) || /[a-z]/.test(token)) rawChecks.push(token);
       else if (token.length >= 2) wordStems.push(stemSearchWord(token));
     }
+    const normalized = normalizeSearch(value).trim();
     return {
-      normalized: normalizeSearch(value).trim(),
+      normalized,
+      compact: normalized.replace(/[^a-zа-я0-9]/g, ''),
       rawChecks,
       wordStems,
       hasCriteria: rawChecks.length > 0 || wordStems.length > 0
     };
+  }
+  function rawSearchMatches(product, token) {
+    const numeric = /^\d+$/.test(token);
+    if (numeric) {
+      if (product.skuNumeric && product.skuNumeric.includes(token)) return true;
+      for (const t of product.searchTokens) if (t.startsWith(token)) return true;
+      return false;
+    }
+    if (/^[a-z0-9]+$/.test(token) && /\d/.test(token)) {
+      // Артикул/модель без дефисов: «ct0014» находит «CT-0014».
+      if (product.searchCompact.includes(token)) return true;
+    }
+    for (const t of product.searchTokens) if (t.startsWith(token)) return true;
+    return false;
+  }
+  function isExactSkuMatch(product, queryInfo) {
+    return !!queryInfo.compact && queryInfo.compact.length >= 3 && product.skuCompact === queryInfo.compact;
   }
   function commonPrefixLength(a, b) {
     let i = 0;
@@ -133,7 +163,7 @@
     if (!queryInfo.normalized) return true;
     if (!queryInfo.hasCriteria) return product.searchText.includes(queryInfo.normalized);
     for (const check of queryInfo.rawChecks) {
-      if (!product.searchText.includes(check)) return false;
+      if (!rawSearchMatches(product, check)) return false;
     }
     for (const stem of queryInfo.wordStems) {
       if (!searchStemMatches(product.searchStems, stem)) return false;
@@ -150,6 +180,10 @@
       photo: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : '',
       image: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
       searchText: indexed.searchText,
+      searchTokens: indexed.searchTokens,
+      searchCompact: indexed.searchCompact,
+      skuCompact: indexed.skuCompact,
+      skuNumeric: indexed.skuNumeric,
       searchStems: indexed.searchStems
     };
   });
@@ -360,7 +394,15 @@
         items.sort((a, b) => b.product.id - a.product.id);
         break;
       default:
-        items.sort((a, b) => sortPopular(a.product, b.product));
+        if (queryInfo.normalized) {
+          items.sort((a, b) => {
+            const ea = isExactSkuMatch(a.product, queryInfo) ? 0 : 1;
+            const eb = isExactSkuMatch(b.product, queryInfo) ? 0 : 1;
+            return ea - eb || sortPopular(a.product, b.product);
+          });
+        } else {
+          items.sort((a, b) => sortPopular(a.product, b.product));
+        }
     }
     return items;
   }
