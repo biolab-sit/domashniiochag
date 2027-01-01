@@ -16315,5 +16315,905 @@
   "href": "https://tais-kuban.ru/katalog/kashpo_plastik/elfplast_kashpo_yaschiki_balkonnye/181464/",
   "sim": 0.286,
   "weak": true
+ },
+ {
+  "id": 25,
+  "sku": "19с2064",
+  "title": "Идиллия Салатник d12см б/уп (36)",
+  "their": ".Идиллия Салатник d12см б/уп (36)",
+  "img": "/_site/files/images/good/1866424563/1866493663_image_349001.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_opytno_stekolnyy_zavod_rossiya/349001/",
+  "sim": 0.75,
+  "weak": false
+ },
+ {
+  "id": 26,
+  "sku": "19с2065",
+  "title": "Идиллия Салатник d23см б/уп (12)",
+  "their": ".Идиллия Салатник d23см б/уп (12)",
+  "img": "/_site/files/images/good/1876413763/1876489563_image_351576.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_opytno_stekolnyy_zavod_rossiya/351576/",
+  "sim": 0.75,
+  "weak": false
+ },
+ {
+  "id": 123,
+  "sku": "770110Н-1",
+  "title": "Зевс\" Перчатки строит. ХБ+ПВХ \"кристалл\", черн.\"Атлант\" плотн.150 текс, вес пары 60-64гр (10/200)",
+  "their": "",
+  "img": "/_site/files/images/good/1832291942/1832364342_image_386693.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/perchatki_sadovye/386693/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 141,
+  "sku": "0530164",
+  "title": "Ракушка\" Ваза 3-х ярус. d14/20/24 h37см,серебр.стойка, ф.фигурн, п/у (12)",
+  "their": "",
+  "img": "/_site/files/images/good/1814641344/1814699344_image_301118.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/farfor_posuda/bele_nouvelle_home_marshmellou/301118/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 270,
+  "sku": "95322",
+  "title": "Atlas Нож разделочный L20см,лезвие нерж.сталь X30Cr13,черн.бакел.руч,блистер (12)",
+  "their": "Atlas Нож разделочный L20см,лезвие нержавеющая сталь X30Cr13,черная бакелитовая ручка,блистер (12)",
+  "img": "/_site/files/images/good/1841381142/1841439042_image_340004.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/resto/nozhi_nabory_nozhey/340004/",
+  "sim": 0.6,
+  "weak": false
+ },
+ {
+  "id": 279,
+  "sku": "003599",
+  "title": "BANCA Банка 0,15л гермет.стекл.крышка (ф.цилиндр) б/уп (24)",
+  "their": "BANCA Банка 0,15л гермет.стекл.крышка (ф.цилиндр) б/уп (24)",
+  "img": "/_site/files/images/good/1807846643/1807992343_image_271896.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_banki_d_khraneniya_kitay/271896/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 447,
+  "sku": "234B000/5046",
+  "title": "Essentials Форма прямоуг 2,6л 35х23 h5см, 2ручки,уп/рубашка (6)",
+  "their": "Essentials Форма прямоуг 2,6л 35х23 h5см, 2ручки,уп/рубашка (6)",
+  "img": "/_site/files/images/good/1875482183/1875532083_image_195039.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_formy_i_konteynery_zharoprochnye_kitay/pyrex_frantsiya/195039/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 1303,
+  "sku": "94205",
+  "title": "Subra Венчик L30 d7см,бамбук+нейлон,серый (12)",
+  "their": "Subra Венчик L30 d7см,бамбук+нейлон,серый (12)",
+  "img": "/_site/files/images/good/1875083642/1875156442_image_358655.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/resto/kukhonnye_prinadlezhnosti/358655/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 1305,
+  "sku": "94201",
+  "title": "Subra Половник L29 d10см 100мл,бамбук+нейлон,серый (12)",
+  "their": "Subra Половник L29 d10см 100мл,бамбук+нейлон,серый (12)",
+  "img": "/_site/files/images/good/1872036542/1872111242_image_358651.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/resto/kukhonnye_prinadlezhnosti/358651/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 1629,
+  "sku": "4С0295",
+  "title": "Белье Салатник 0,6л, ф.\"идиллия\" (15)",
+  "their": "",
+  "img": "/_site/files/images/good/1870612042/1870684242_image_187960.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/farfor_posuda/bele_dobrush_belarus/187960/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 1871,
+  "sku": "312602",
+  "title": "Вакуум.пакет д/хран.вещей (70х100см) с клапаном, раб.от пылесоса (50)",
+  "their": "Вакуум.пакет д/хран.вещей (70х100см) с клапаном, раб.от пылесоса (50)",
+  "img": "/_site/files/images/good/1890756081/1890836281_image_211244.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/ukhod_i_khranenie_obuvi__odezhdy/ryzhiy_kot_garderobnye_sistemy_i_veshalki/211244/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 2006,
+  "sku": "ВН5/А",
+  "title": "Вешалка 5 двойн.крюч L47х18см, медный,нагруз.до 5кг на крюч (20)",
+  "their": "Вешалка 5 двойных крючков L47х18см, медный (20)",
+  "img": "/_site/files/images/good/1821434205/1821506305_image_226236.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/nika_izhevsk/veshalki_nastennye_poroshkovokraska/226236/",
+  "sim": 0.4,
+  "weak": false
+ },
+ {
+  "id": 2118,
+  "sku": "Н5",
+  "title": "Гладильная доска фанера НИКА 5 (Н5 в ассортименте)",
+  "their": "Гладильная доска",
+  "img": "/_site/files/images/good/1814199324/1814295024_image_195703.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/nika_izhevsk/gladilnye_doski_osnova_fanera/195703/",
+  "sim": 0.4,
+  "weak": false
+ },
+ {
+  "id": 2264,
+  "sku": "6А/8",
+  "title": "Доска разд.\"Скоба\" 21х37см,прямоуг (10)",
+  "their": "Доска разд.",
+  "img": "/_site/files/images/good/1850523983/1850596183_image_161983.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/aksessuary_dlya_kukhni/doski_razdelochnye_fanera_pressovannaya/tolschina_8mm/161983/",
+  "sim": 0.667,
+  "weak": false
+ },
+ {
+  "id": 2888,
+  "sku": "15113",
+  "title": "Ключ гаеч комб..17мм CrV матовый хром",
+  "their": "Ключ гаеч комб..17мм CrV матовый хром",
+  "img": "/_site/files/images/good/1818616064/1818681664_image_318997.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/matrix_germaniya/318997/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 2893,
+  "sku": "112665",
+  "title": "Ключи шестигран.10шт НЕХ (1,5-2,0-2,5-3,0-3,5-4,0-5,0-6,0-8,0-10мм) оксидиров,на кольце (5)",
+  "their": "Ключи шестигран.10шт НЕХ (1,5-2,0-2,5-3,0-3,5-4,0-5,0-6,0-8,0-10мм) оксидиров,на кольце (5)",
+  "img": "/_site/files/images/good/1863103002/1863210502_image_104649.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/sparta_germaniya/104649/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 3125,
+  "sku": "BMC520S",
+  "title": "Контейнер с бамбук.крыш,квадр. 0,52л (13,5х13,5 h6см) б/уп, Appetite",
+  "their": "Контейнер с бамбуковой крышкой 0,52л (13,5х13,5 h6см) Appetite",
+  "img": "/_site/files/images/good/1841175163/1841251363_image_345493.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_formy_i_konteynery_zharoprochnye_kitay/appetite_kitay/345493/",
+  "sim": 0.6,
+  "weak": false
+ },
+ {
+  "id": 3653,
+  "sku": "SE145112026",
+  "title": "Масленка графит/прозр.крыш.(18х9,5см h6,5см) \"Stone\" (30)",
+  "their": "Масленка графит/прозрачная крышка (18х9,5см h6,5см)",
+  "img": "/_site/files/images/good/1850889462/1850965862_image_347707.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/plastik_repablik__rossiya/tovary_d_kukhni/347707/",
+  "sim": 0.5,
+  "weak": false
+ },
+ {
+  "id": 3905,
+  "sku": "793315",
+  "title": "Н.Лезвия 18мм д/ножей 10шт (20)",
+  "their": "Н.Лезвия 18мм д/ножей 10шт (20)",
+  "img": "/_site/files/images/good/1893516821/1893636321_image_67105.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/matrix_germaniya/67105/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 4298,
+  "sku": "115545",
+  "title": "Отвертка реверс.с шарниром, н-р бит и голов.19пр.(биты-SL,PH,Torx головки-5,6,7,8,9,10мм)",
+  "their": "Н-р Отвертка реверс.с шарниром, н-р бит и голов.19пр.(биты-SL,PH,Torx; головки-5,6,7,8,9,10мм)",
+  "img": "/_site/files/images/good/1846998303/1847060303_image_129313.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/sparta_germaniya/129313/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 4958,
+  "sku": "240712",
+  "title": "Сито-кружка д/муки 350мл, металл, Elan",
+  "their": "Сито-кружка д/муки 350мл, металл, Elan",
+  "img": "/_site/files/images/good/1795874303/1796051303_image_389326.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/kukhnya_kollektsii_zoloto_nerzhaveyuschstal/aksessuary_d_kukhni_kitay/389326/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 5047,
+  "sku": "108119",
+  "title": "Скребок д/чистки стеклокер.плит 16х5см+5лезв (4х2см),сталь,прорезин.ручк,блистер (12)",
+  "their": "Скребок д/чистки стеклокерамических плит 16х5см+5лезвий в комплекте (12)",
+  "img": "/_site/files/images/good/1820939223/1821241923_image_372806.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/mallony/kukhonnye_prinadlezhnosti/372806/",
+  "sim": 0.5,
+  "weak": false
+ },
+ {
+  "id": 5228,
+  "sku": "44404 SL",
+  "title": "Стопка 25мл BOSTON б/уп (12)",
+  "their": "BOSTON Стопка 25мл б/уп (12)",
+  "img": "/_site/files/images/good/1880299102/1880526602_image_366040.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_pasabahce_rossiya/stakany_i_stopki_bez_upakovki/366040/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 5376,
+  "sku": "110830 /EN-650",
+  "title": "Термометр-гигрометр 2в1(t в помещ/влажность) 7х5см,встроен.магнит,встр.подставка,блистер,бат.1xААА (",
+  "their": "Термометр-гигрометр 2в1, белый (40)",
+  "img": "/_site/files/images/good/1836281422/1836351222_image_380149.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/bytovaya_tekhnika/energy_rossiya/tekhnika_dlya_doma/380149/",
+  "sim": 0.5,
+  "weak": false
+ },
+ {
+  "id": 5439,
+  "sku": "1206043",
+  "title": "Трос сантехнич. с вращающ. ручк. d-13.5мм х L--25м",
+  "their": "Трос сантехнич. с вращающ. ручк. d-13.5мм х L--25м",
+  "img": "/_site/files/images/good/1883867841/1884059141_image_249586.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/tovary_dlya_vannoy_komnaty/santekhnicheskie_aksessuary_d_vanny_i_kukhni/ruchnaya_prochistka_trub/249586/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 5679,
+  "sku": "008571",
+  "title": "Форма д/пиццы, кругл.(d32,5см) серый,перфорац,толщ.0,35мм,А/П (24)",
+  "their": "Форма д/пиццы, круглая (d32,5см) серый,перфорация,толщина 0,35мм,антипрингарное покрытие (24)",
+  "img": "/_site/files/images/good/1858520722/1858588522_image_343423.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/mallony/formy_protivni_d_vypechki/343423/",
+  "sim": 0.6,
+  "weak": false
+ },
+ {
+  "id": 5776,
+  "sku": "45527",
+  "title": "Хомуты плас. белые 200х3,6мм (100шт/уп)",
+  "their": "Хомуты плас. белые 200х3,6мм (100шт/уп)",
+  "img": "/_site/files/images/good/1845705302/1845768102_image_34255.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/sibrtekh_rossiya/34255/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 5892,
+  "sku": "3533-008",
+  "title": "Часы (пластик) кругл.d35см \"Барокко\" черн+золото, п/у (10)",
+  "their": "Часы (пластик) кругл.d35см",
+  "img": "/_site/files/images/good/1891002044/1891062244_image_357411.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/bytovaya_tekhnika/chasy/chasy_standart_kvartsmekhan_r6_aa/357411/",
+  "sim": 0.6,
+  "weak": false
+ },
+ {
+  "id": 5926,
+  "sku": "ЧП1сканди",
+  "title": "Чехол д/глад (42х130см) хлопок+поролон \"Сканди\",затяж.шнур (20)",
+  "their": "Чехол для гладилки (42х130см) хлопок+поролон",
+  "img": "/_site/files/images/good/1893283565/1893507265_image_386156.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/tovary_dlya_vannoy_komnaty/tovary_d_stirki_sushki_i_glazhki_odezhdy/386156/",
+  "sim": 0.4,
+  "weak": false
+ },
+ {
+  "id": 5931,
+  "sku": "Ч1+",
+  "title": "Чехол д/глад (48х130см) хлопок,без подклада,затяжн.шнур,рис.микс (50)",
+  "their": "Чехол для гладилки (48х130см) хлопок,без подклада (50)",
+  "img": "/_site/files/images/good/1826386523/1826447623_image_371321.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/tovary_dlya_vannoy_komnaty/tovary_d_stirki_sushki_i_glazhki_odezhdy/371321/",
+  "sim": 0.5,
+  "weak": false
+ },
+ {
+  "id": 6022,
+  "sku": "85433",
+  "title": "Шпатель 80мм. нерж.сталь,пласт.руч.",
+  "their": "Шпатель 80мм. нерж.сталь,пласт.руч.",
+  "img": "/_site/files/images/good/1799937823/1800008023_image_62285.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/instrument_ruchnoy/sibrtekh_rossiya/62285/",
+  "sim": 1,
+  "weak": false
+ },
+ {
+  "id": 92,
+  "sku": "695.062",
+  "title": "Saphir\" Ваза на ножке d17 h16см, п/у",
+  "their": "",
+  "img": "/_site/files/images/good/1887209682/1887267482_image_363692.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_premium_khrustal_kitay/363692/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 128,
+  "sku": "588.694",
+  "title": "Кристалл\" Менажница на ножке, 4-х секц. 37х22 h12см, п/у (6)",
+  "their": "",
+  "img": "/_site/files/images/good/1814387042/1814447942_image_376073.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_premium_khrustal_kitay/376073/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 134,
+  "sku": "588.543",
+  "title": "Медовый\" Кувшин 2,0л \"Полосы\" бамбук+метал.крышка, облегчен, ф.конус, п/у (12)",
+  "their": "Кувшин 2,0л",
+  "img": "/_site/files/images/good/1803643446/1803691946_image_357462.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_kuvshiny_i_chayniki_zavarochnye_zharoprochnye/357462/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 136,
+  "sku": "200.014",
+  "title": "Медовый\" Стакан низкий н-р 6шт 280мл \"мятый эффект\", п/у (8)",
+  "their": "",
+  "img": "/_site/files/images/good/1830798442/1830879242_image_361318.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/361318/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 137,
+  "sku": "588.544",
+  "title": "Медовый\" Чайник завар. 1,0л \"Полосы\" бамбук.крышка,метал.сито,п/у (12)",
+  "their": "Чайник завар (стекло+бамбук) 1,0л",
+  "img": "/_site/files/images/good/1815201046/1815255146_image_357467.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_kuvshiny_i_chayniki_zavarochnye_zharoprochnye/357467/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 150,
+  "sku": "589.029",
+  "title": "Серая дымка\" Н-р 7пр \"Кристалл\" (Кувшин 1,9л с метал.крыш +Кружка 6шт по 350мл) п/у",
+  "their": "",
+  "img": "/_site/files/images/good/1798961723/1799018523_image_375994.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/375994/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 483,
+  "sku": "80122/К F D SL/St",
+  "title": "FRIGO Кувшин 0,6л пласт.красн.крышк, б/уп (12)",
+  "their": "FRIGO Кувшин 0,6л с крышкой (12)",
+  "img": "/_site/files/images/good/1875421081/1875487781_image_193687.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_pasabahce_rossiya/servirovka/193687/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1072,
+  "sku": "355.075",
+  "title": "Muza Баночка д/меда 300мл \"Мишка и улей\" с дерев.палочкой, h8см d8см п/у",
+  "their": "Muza Баночка для меда 300мл",
+  "img": "/_site/files/images/good/1837242042/1837319442_image_151132.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_premium_khrustal_kitay/151132/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1229,
+  "sku": "12.3705",
+  "title": "PROMO Нож д/пиццы d10см, L20см,нерж.сталь,пласт черн ручк (12)",
+  "their": "PROMO Нож для пиццы d10см, L20см (12)",
+  "img": "/_site/files/images/good/1810965851/1811045651_image_245489.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/regent/kukhonnye_aksessuary_serii/245489/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1246,
+  "sku": "81.501",
+  "title": "Regent Бокал н-р 2шт д/шампанского 275мл \"Orange\" п/у (12)",
+  "their": "Orange Бокал набор 2шт для шампанского 275мл, п/у (12)",
+  "img": "/_site/files/images/good/1857149562/1857213562_image_389562.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/vinoteka_bokaly_fuzhery_premium/steklo_regent/389562/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1413,
+  "sku": "440.407",
+  "title": "Vetta Планка \"гибкая\" самоклей, 6 двойн.крючк, акрил+полистирол (L35х6,4см) прозрачн, нагруз.до7кг (",
+  "their": "Vetta Планка",
+  "img": "/_site/files/images/good/1808640242/1808710042_image_385812.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/tovary_dlya_vannoy_komnaty/kryuchki/kryuchki_d_kukhni_vannoy_standart/385812/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1555,
+  "sku": "626.5032",
+  "title": "Банка 2-х стор.пласт.крышка 0,26л \"Смесь перцев\" (ф.овал) б/уп (9)",
+  "their": "LARANGE Банка 2-х стор.пласт.крышка 0,26л",
+  "img": "/_site/files/images/good/1869157301/1869471601_image_325937.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_banki_d_khraneniya_kitay/325937/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1565,
+  "sku": "004448",
+  "title": "Банка с бамбук.крышк 1,3л (ф.цилиндр) силикон.уплотнит,п/уп Mallony",
+  "their": "BAMBU Банка цилиндр 1,3л (d10 h22,5см) (30)",
+  "img": "/_site/files/images/good/1841645702/1841729002_image_287706.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_banki_d_khraneniya_kitay/287706/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1616,
+  "sku": "2632024",
+  "title": "Белье /Бамбук Горшочек д/меда 500мл h13 d10см \"Соты\", бамб.ложка, п/у",
+  "their": "Горшочек для меда 500мл h13 d10см",
+  "img": "/_site/files/images/good/1823407025/1823463625_image_304173.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/farfor_posuda/bele_s_bambukom/304173/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1741,
+  "sku": "103-400",
+  "title": "Блюдо-шубница глубокое (ф.прямоуг) 30х16 h5см, внутри рис.\"Цветок\", 2ручки, п/у (6)",
+  "their": "Блюдо",
+  "img": "/_site/files/images/good/1802389703/1802467503_image_358592.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_diamonds_kitay/steklo_gladkoe/358592/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 1834,
+  "sku": "443964",
+  "title": "Ваза h25см \"Презент/Мерцание\" микс (ф.мешочек с тесьмой) б/у",
+  "their": "Ваза h25см",
+  "img": "/_site/files/images/good/1870484842/1870832242_image_354741.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/interer/vazy_d_tsvetov_steklo_i_keramika/vazy_steklo_tsvetnoe/354741/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2012,
+  "sku": "АП 012",
+  "title": "Вешалка д/верхн.одежды р.52-54 L44,5см черн,широк.плечи,перекл, 2крюч.по бокам \"Люкс\" (60)",
+  "their": "Вешалка-плечики р.52-54, L44,5см д/одежды, черный (60)",
+  "img": "/_site/files/images/good/1805190442/1805383742_image_348118.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/alt_plast/tovary_d_doma/348118/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2030,
+  "sku": "ВНТ3/Б",
+  "title": "Вешалка настенная (28x21,5x8,5 см) (3кр) ВНТ3/Б (белый) 1/5",
+  "their": "Вешалка",
+  "img": "/_site/files/images/good/1811499685/1811644485_image_366591.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/zavod_metallicheskikh_izdeliy_zmi/veshalki_nastennye_tselnosvarnye_poroshkokraska/366591/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2034,
+  "sku": "ВНП 300 Ч",
+  "title": "Вешалка-костюмная двойная \"Стиль 3\" (47х35х108см) стал.труб.d12/18мм,плосковал.тр.30х15мм,стал.проф.",
+  "their": "Вешалка костюмная",
+  "img": "/_site/files/images/good/1878327822/1878399622_image_251899.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/zavod_metallicheskikh_izdeliy_zmi/veshalki_kostyumnye/251899/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2702,
+  "sku": "822.310",
+  "title": "Кастрюля (сфера) 1,1л (d18 h8см) ручки-дуга цельн, металл крышка/ручка \"кнопка\", толщ.стен/дна 0,7мм",
+  "their": "Кастрюля (сфера) 1,1л (d18 h8см) золото (8)",
+  "img": "/_site/files/images/good/1806331222/1806408222_image_387259.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/kukhnya_kollektsii_zoloto_nerzhaveyuschstal/satoshi/387259/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2703,
+  "sku": "822.311",
+  "title": "Кастрюля (сфера) 1,6л (d20 h8см) ручки-дуга цельн, металл крышка/ручка \"кнопка\",толщ.стен/дна 0,7мм,",
+  "their": "Кастрюля (сфера) 1,6л (d20 h8см) золото (8)",
+  "img": "/_site/files/images/good/1829709743/1829780643_image_387260.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/kukhnya_kollektsii_zoloto_nerzhaveyuschstal/satoshi/387260/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2704,
+  "sku": "822.312",
+  "title": "Кастрюля (сфера) 2,2л (d22 h9см) ручки-дуга цельн, металл крышка/ручка \"кнопка\", толщ.стен/дна 0,7мм",
+  "their": "Голд Кастрюля (сфера) 2,2л (d22 h9см) золото (8)",
+  "img": "/_site/files/images/good/1820437022/1820511322_image_387261.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/kukhnya_kollektsii_zoloto_nerzhaveyuschstal/satoshi/387261/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 2913,
+  "sku": "67170/V24SL",
+  "title": "Коврик \"Абстракция\" серый (ширина 80см длина 15м) (1)",
+  "their": "Коврик рулон, ширина 80см, серый",
+  "img": "/_site/files/images/good/1885467941/1885526141_image_338120.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/kovriki_i_nabory_dlya_doma_vannoy_kukhni/kovriki_rulonnye_dorozhki/vspenennyy_pvkh_rulon_l15m/plotnost_460gr_m2/338120/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3019,
+  "sku": "АП 495",
+  "title": "Контейнер \"Гурман\" Н-Р 4шт оранж+салат 0,45лx2шт0,8лx2шт д/СВЧ,заморозки (36)",
+  "their": "Контейнер",
+  "img": "/_site/files/images/good/1801878263/1801966463_image_371261.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/alt_plast/tovary_d_kukhni/konteynery_i_yomkosti_dlya_khraneniya/371261/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3031,
+  "sku": "М1391 фисташ",
+  "title": "Контейнер \"Нео\" фисташ 0,9л гермет.мягк.крыш,клапан д/СВЧ,прям.(20х12 h8см) (15)",
+  "their": "Контейнер",
+  "img": "/_site/files/images/good/1870066442/1870135542_image_370459.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/m_plastika_idea__rossiya/tovary_d_kukhni/konteynery_emkosti_d_khraneniya/370459/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3058,
+  "sku": "М1425 фист",
+  "title": "Контейнер \"Фреш\" пудр-зелен 2,3л гермет.крыш.на 4защ, прям (19х13.5 h11см) (8)",
+  "their": "Контейнер",
+  "img": "/_site/files/images/good/1847378865/1847449065_image_301815.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/m_plastika_idea__rossiya/tovary_d_kukhni/konteynery_emkosti_d_khraneniya/301815/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3184,
+  "sku": "KL201210048",
+  "title": "Корзинка-лоток Light бел.глянец (29х19,5 h9,5см) (39)",
+  "their": "Корзинка-лоток",
+  "img": "/_site/files/images/good/1884957681/1885026181_image_354640.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/plastik_repablik__rossiya/tovary_d_kukhni/354640/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3185,
+  "sku": "KL201410048",
+  "title": "Корзинка-лоток Light бел.глянец (37х27,5 h12см) (12)",
+  "their": "Корзинка-лоток",
+  "img": "/_site/files/images/good/1811191003/1811241303_image_346113.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/plastmassa/plastik_repablik__rossiya/tovary_d_kukhni/346113/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3219,
+  "sku": "181.234",
+  "title": "Кофе-12пр Lenardi 95мл \"Лючия/Молочный\" (чашка-бутон) п/у (12)",
+  "their": "Кофе-12пр Lenardi 95мл",
+  "img": "/_site/files/images/good/1870245342/1870319642_image_377184.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_s_dekolyu/377184/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3221,
+  "sku": "133-457",
+  "title": "Кофе-12пр Lenardi 95мл \"Роза шик/Белая\" (чашка-цилиндр,блюдце черное) п/у (12)",
+  "their": "Кофе-12пр Lenardi 95мл",
+  "img": "/_site/files/images/good/1876459783/1876525183_image_380230.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_s_dekolyu/380230/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3222,
+  "sku": "133.097",
+  "title": "Кофе-12пр Lenardi 100мл \"Butterfly/Бабочки черные на зеленом\" (чаш-цилиндр) п/у (12)",
+  "their": "Кофе-12пр Lenardi 100мл",
+  "img": "/_site/files/images/good/1859354023/1859413823_image_342523.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_s_dekolyu/342523/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3226,
+  "sku": "133.479",
+  "title": "Кофе-12пр Lenardi 120мл \"Севиль/Золотой кант\" (чашка-фигур,рильеф) п/у (12)",
+  "their": "Кофе-12пр Lenardi 120мл",
+  "img": "/_site/files/images/good/1805194905/1805275405_image_385971.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_belyy/385971/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3228,
+  "sku": "305.047",
+  "title": "Кофе-12пр Lenardi 130мл \"Аврора\" (чашка-бутон) п/у (12)",
+  "their": "Кофе-12пр Lenardi 130мл",
+  "img": "/_site/files/images/good/1877919323/1877988323_image_373557.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_belyy/373557/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3229,
+  "sku": "163.091",
+  "title": "Кофе-12пр Lenardi 130мл \"Серебристый жемчуг\" белый (чашка-цилинд) п/у",
+  "their": "Кофе-12пр Lenardi 130мл",
+  "img": "/_site/files/images/good/1810736182/1810824582_image_388906.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_s_dekolyu/388906/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3230,
+  "sku": "163.088",
+  "title": "Кофе-12пр Lenardi 130мл \"Серебристый жемчуг\" крем-брюле (чашка-цилинд) п/у",
+  "their": "Кофе-12пр Lenardi 130мл",
+  "img": "/_site/files/images/good/1806429582/1806500282_image_388905.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/kofeynye_servizy/farfor_kofe_s_dekolyu/388905/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3352,
+  "sku": "160.273",
+  "title": "Кружка н-р 6шт 460мл \"Мятая\" зол.ручка,(ф.бочка) п/у (12)",
+  "their": "Кружка н-р 6шт 460мл",
+  "img": "/_site/files/images/good/1833543645/1833598445_image_357429.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/357429/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3694,
+  "sku": "ATH-4616 (white)",
+  "title": "Мельница д/специй электрич. h20см,пластик,белый,бат.ААА 6шт (не комп-т),п/у (30)",
+  "their": "Мельница для специй электрическая",
+  "img": "/_site/files/images/good/1848859063/1848907263_image_342085.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/bytovaya_tekhnika/atlanta/tekhnika_dlya_kukhni/342085/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3727,
+  "sku": "87,76",
+  "title": "Мешок д/стирки 30х40см \"Мультидом\" крупн.сетка, на молнии (20)",
+  "their": "Мешок для стирки 30х40см",
+  "img": "/_site/files/images/good/1886629381/1886710481_image_154179.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/tovary_dlya_vannoy_komnaty/tovary_d_stirki_sushki_i_glazhki_odezhdy/154179/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3862,
+  "sku": "GN411\\134",
+  "title": "Н-р 12пр. (6вино290мл и 6рюмок60мл) \"Барокко\" п/у (5)",
+  "their": "Н-р 12пр. (6вино290мл и 6рюмок60мл)",
+  "img": "/_site/files/images/good/1843373369/1843679869_image_247349.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_glasstar_gus_khrustalnyy/barnye_stoyki_i_nabory/247349/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 3921,
+  "sku": "589.015",
+  "title": "Набор 7пр \"Кристалл\" изумруд (Графин 1,9л с метал.крыш +Кружка 6шт по 350мл) п/у (8)",
+  "their": "Набор 7пр",
+  "img": "/_site/files/images/good/1824077503/1824134903_image_357475.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/357475/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4251,
+  "sku": "АП 113",
+  "title": "Ограждение д/клумбы \"Штакетник\" пласт. L300см,5 секций 60х37см,коричневый (7)",
+  "their": "Заборчик декоративн",
+  "img": "/_site/files/images/good/1847845022/1847906222_image_348170.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/sad_i_ogorod___instrument_ruchnoy/sadovyy_inventar/348170/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4808,
+  "sku": "910.017",
+  "title": "Салатник н-р 3шт золото d16/19/21см с пласт.крышками,нерж.сталь,шкала литр,матов полир (24)",
+  "their": "Салатник набор 3шт золото d16/19/21см с пластиковыми крышками (24)",
+  "img": "/_site/files/images/good/1834395765/1834483465_image_382151.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/kukhnya_kollektsii_zoloto_nerzhaveyuschstal/lenardi/382151/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4813,
+  "sku": "GN1329\\1449",
+  "title": "Салатники Н-р 3шт (d19 и 2шт d16см) \"Вдохновение\" п/у (4)",
+  "their": "Вдохновение Салатник набор 3шт (d19/2*d16см) п/у (4)",
+  "img": "/_site/files/images/good/1873635722/1873719422_image_265215.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_glasstar_gus_khrustalnyy/serii_s_zolotom_bokalystakanykruzhki/265215/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4814,
+  "sku": "GN1329\\1449\\1322",
+  "title": "Салатники Н-р 3шт d11/15,8/18,8см \"Барокко\" п/у (4)",
+  "their": "Барокко Салатник набор 3шт d11/16/19см п/у (4)",
+  "img": "/_site/files/images/good/1817112383/1817191983_image_216774.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_glasstar_gus_khrustalnyy/serii_s_zolotom_bokalystakanykruzhki/216774/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4851,
+  "sku": "16С1911",
+  "title": "Сахарница 250мл 12см \"Симпатия\" (отгруг.по 4шт)",
+  "their": "Сахарница 250мл 12см",
+  "img": "/_site/files/images/good/1838211825/1838278025_image_268776.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_opytno_stekolnyy_zavod_rossiya/268776/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 4889,
+  "sku": "005533",
+  "title": "Свеча парафиновая бытовая 40 гр., высота 15 см., в упаковке 2 шт. 1/50",
+  "their": "Свеча (парафин)",
+  "img": "/_site/files/images/good/1797518202/1797584102_image_365099.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/zamki_khoztovary/svechi_dekorativnye_i_khozyaystvennye/365099/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5605,
+  "sku": "Баланс Макси",
+  "title": "Фильтр-кувшин 3,7л \"Баланс макси\" черный,объём очищ.воды 1,6л,круглый (кассет.в компл.\"жесткость\") п",
+  "their": "Фильтр-кувшин 3,7л",
+  "img": "/_site/files/images/good/1796655423/1796722023_image_380823.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/filtr_kuvshiny_kartridzhi_d_vody/barer_kartridzhi_podkhodyat_d_vsekh_filtrov/380823/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5669,
+  "sku": "856.180",
+  "title": "Форма д/кекса н-р 12шт \"Cake\" (квадр 7х7см,кругл d5см) п/у,микс (4)",
+  "their": "Форма д/кексов н-р 6+6шт (квадр 7х7см +кругл d5см) (4)",
+  "img": "/_site/files/images/good/1852357203/1852418603_image_374058.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/vetta/silikon_formy_d_vypechkiaksessuary_d_kukhni/374058/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5670,
+  "sku": "891.025",
+  "title": "Форма д/кекса н-р 16шт \"Кекс\" d7 h3см микс (3)",
+  "their": "Форма д/кексов н-р 16шт d7 h3см (3)",
+  "img": "/_site/files/images/good/1895408522/1895486422_image_223042.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/vetta/silikon_formy_d_vypechkiaksessuary_d_kukhni/223042/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5672,
+  "sku": "856.108",
+  "title": "Форма д/кекса прямоуг 24х13 h6см,микс (3)",
+  "their": "Форма для кекса прямоугольная 24х13 h6см (3)",
+  "img": "/_site/files/images/good/1858601982/1858668082_image_362323.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/metallicheskaya_posuda/satoshi/silikon_formy_d_vypechkiaksessuary_d_kukhni/362323/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5740,
+  "sku": "200.160",
+  "title": "Фруктовница 3х ярус. h33 d13/18/23см \"Анемоны\" графит,прозрач, п/у (12)",
+  "their": "Фруктовница 3х ярусная h33 d13/18/23см",
+  "img": "/_site/files/images/good/1823261643/1823468843_image_376841.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/376841/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5741,
+  "sku": "200.159",
+  "title": "Фруктовница 3х ярус. h33 d13/18/23см \"Анемоны\" мокко,прозрач, п/у (12)",
+  "their": "Фруктовница 3х ярусная h33 d13/18/23см",
+  "img": "/_site/files/images/good/1814386543/1814473043_image_376840.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/steklo_posuda/steklo_servirovka_kitay/376840/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5795,
+  "sku": "133.229",
+  "title": "Чай-12пр Lenardi 200мл \"Сапфировая сетка\" (бл-цветок/чаш-конус) п/у (6)",
+  "their": "Чай-12пр Lenardi 200мл",
+  "img": "/_site/files/images/good/1832338124/1832382424_image_340926.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/chaynye_servizy/farfor_chay/farfor_s_dekolyu_chay/340926/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5796,
+  "sku": "305.458",
+  "title": "Чай-12пр Lenardi 220мл \"Геральдия\" красн.цветы (чашка-бутон) п/у (6)",
+  "their": "Чай-12пр Lenardi 220мл",
+  "img": "/_site/files/images/good/1892750082/1892803982_image_388926.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/chaynye_servizy/farfor_chay/farfor_s_dekolyu_chay/388926/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5801,
+  "sku": "122.023",
+  "title": "Чай-12пр Lenardi 250мл \"Пралине/Персиковый\" (чашка-цилиндр) золот.кант,п/у (6)",
+  "their": "Чай-12пр Lenardi 250мл",
+  "img": "/_site/files/images/good/1854316664/1854371164_image_352973.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/chaynye_servizy/farfor_chay/farfor_s_dekolyu_chay/352973/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5803,
+  "sku": "109.140",
+  "title": "Чай-12пр Lenardi 270мл \"Клавиши\" черн/белый (чашка-бутон) п/у",
+  "their": "Чай-12пр Lenardi 270мл",
+  "img": "/_site/files/images/good/1860032082/1860109082_image_388917.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/chaynye_servizy/farfor_chay/farfor_s_dekolyu_chay/388917/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5804,
+  "sku": "122.111",
+  "title": "Чай-12пр Lenardi 275мл \"Музыка цветов\" (чашка-цилиндр) п/уп (6)",
+  "their": "Чай-12пр Lenardi 275мл",
+  "img": "/_site/files/images/good/1887409783/1887466283_image_375043.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/farfor__keramika__steklo/chaynye_servizy/farfor_chay/farfor_s_dekolyu_chay/375043/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5962,
+  "sku": "СП0104",
+  "title": "Шампур плоский дерев.ручк. 450х10х2мм,нерж.сталь (25)",
+  "their": "Шампур ручка дерево, плоский/завиток L45х1см, толщина 2,0мм (25)",
+  "img": "/_site/files/images/good/1877682943/1877753343_image_214155.jpg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/vsyo_dlya_shashlyka/mangaly_shampura_i_aksessuary_d_grilya/214155/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
+ },
+ {
+  "id": 5963,
+  "sku": "СП0107",
+  "title": "Шампур плоский дерев.ручк. 620х10х2мм,нерж.сталь (25)",
+  "their": "Шампур ручка дерево, плоский/завиток L62х1см, толщина 2,0мм (25)",
+  "img": "/_site/files/images/good/1809411982/1809482482_image_193900.jpeg_150x145.jpeg",
+  "href": "https://tais-kuban.ru/katalog/tovary_dlya_doma__vannoy__kukhni/vsyo_dlya_shashlyka/mangaly_shampura_i_aksessuary_d_grilya/193900/",
+  "sim": 0.5,
+  "via": "tais-refresh-fuzzy"
  }
 ]

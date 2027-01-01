@@ -37,7 +37,7 @@ if (fs.existsSync(oldMapFile)) {
   vm.runInNewContext(fs.readFileSync(oldMapFile, 'utf8'), sb);
   for (const [id, file] of Object.entries(sb.window.DOMA_PHOTOS || {})) {
     const p = path.join(OUT_DIR, file);
-    if (fs.existsSync(p) && fs.statSync(p).size > 3000) photos[id] = file;
+    if (fs.existsSync(p) && fs.statSync(p).size > 300) photos[id] = file;
   }
 }
 const failed = [];
@@ -45,7 +45,7 @@ let done = 0;
 
 async function one(task) {
   const dest = path.join(OUT_DIR, task.file);
-  if (fs.existsSync(dest) && fs.statSync(dest).size > 3000) {
+  if (fs.existsSync(dest) && fs.statSync(dest).size > 300) {
     for (const id of task.ids) photos[id] = task.file;
     return;
   }
