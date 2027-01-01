@@ -52,14 +52,107 @@
   }
 
   // ---------- Catalog data ----------
+  // Поиск: лёгкий русский стемминг + префиксное сравнение, чтобы «кастрюлю»,
+  // «тарелок», «сковородка» и «микроволновка» находили нужные товары.
+  const SEARCH_STOP = new Set([
+    'для', 'и', 'в', 'во', 'на', 'с', 'со', 'из', 'по', 'от', 'до', 'или', 'к', 'ко', 'как',
+    'под', 'при', 'без', 'а', 'но', 'же', 'ли', 'бы', 'не', 'что', 'это', 'у', 'о', 'об', 'за',
+    'над', 'то', 'все', 'мне', 'меня', 'мой', 'моя', 'мои', 'твой', 'свой', 'шт', 'уп', 'арт'
+  ]);
+  const SEARCH_SUFFIXES = [
+    'иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ией', 'иях', 'иям',
+    'ием', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ой', 'ей', 'ий', 'ый', 'ую', 'юю',
+    'ов', 'ев', 'ам', 'ям', 'ах', 'ях', 'ом', 'ем', 'ию', 'ия', 'ие', 'ии', 'ью', 'ья', 'ье',
+    'ы', 'и', 'а', 'я', 'о', 'е', 'у', 'ю', 'ь', 'й'
+  ];
+  function normalizeSearch(value) {
+    return String(value ?? '').toLowerCase().replace(/ё/g, 'е');
+  }
+  function stemSearchWord(word) {
+    if (word.length <= 3) return word;
+    let stem = word;
+    for (const suffix of SEARCH_SUFFIXES) {
+      if (stem.length - suffix.length >= 3 && stem.endsWith(suffix)) {
+        stem = stem.slice(0, -suffix.length);
+        break;
+      }
+    }
+    // беглые гласные: «чашек» → «чаш», «тарелок» → «тарел»
+    if (stem.length >= 5 && (stem.endsWith('ок') || stem.endsWith('ек'))) stem = stem.slice(0, -2);
+    return stem;
+  }
+  function tokenizeSearch(value) {
+    const normalized = normalizeSearch(value).replace(/[^a-zа-я0-9]+/g, ' ').trim();
+    return normalized ? normalized.split(' ') : [];
+  }
+  function buildSearchIndex(product) {
+    const searchText = normalizeSearch([product.title, product.brand, product.category, product.subcategory, product.sku, product.variantLabel].join(' '));
+    const stems = new Map();
+    for (const token of tokenizeSearch(searchText)) {
+      if (SEARCH_STOP.has(token) || token.length < 2) continue;
+      const isRaw = /[0-9]/.test(token) || /[a-z]/.test(token);
+      const stem = isRaw ? token : stemSearchWord(token);
+      if (!stems.has(stem)) stems.set(stem, { stem, short: !isRaw && stem.length < token.length });
+    }
+    return { searchText, searchStems: Array.from(stems.values()) };
+  }
+  function parseSearchQuery(value) {
+    const rawChecks = [];
+    const wordStems = [];
+    for (const token of tokenizeSearch(value)) {
+      if (SEARCH_STOP.has(token)) continue;
+      if (/[0-9]/.test(token) || /[a-z]/.test(token)) rawChecks.push(token);
+      else if (token.length >= 2) wordStems.push(stemSearchWord(token));
+    }
+    return {
+      normalized: normalizeSearch(value).trim(),
+      rawChecks,
+      wordStems,
+      hasCriteria: rawChecks.length > 0 || wordStems.length > 0
+    };
+  }
+  function commonPrefixLength(a, b) {
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    return i;
+  }
+  function searchStemMatches(stems, queryStem) {
+    const queryKey = queryStem.slice(0, 6);
+    for (const entry of stems) {
+      const stem = entry.stem;
+      if (stem === queryStem) return true;
+      const stemKey = stem.slice(0, 6);
+      if (stemKey.startsWith(queryKey)) return true;
+      // Обратное направление — только для усечённых форм вроде «тарелок» → «тарел»,
+      // чтобы запрос «тарелка» находил «тарелок», но «микроволновка» не цепляла «микро».
+      if (entry.short && stem.length >= 5 && queryStem.startsWith(stemKey) && commonPrefixLength(stemKey, queryKey) >= 5) return true;
+    }
+    return false;
+  }
+  function matchesSearch(product, queryInfo) {
+    if (!queryInfo.normalized) return true;
+    if (!queryInfo.hasCriteria) return product.searchText.includes(queryInfo.normalized);
+    for (const check of queryInfo.rawChecks) {
+      if (!product.searchText.includes(check)) return false;
+    }
+    for (const stem of queryInfo.wordStems) {
+      if (!searchStemMatches(product.searchStems, stem)) return false;
+    }
+    return true;
+  }
+
   const IMAGE_NAMES = window.DOMA_IMAGES || [];
   const PHOTOS = window.DOMA_PHOTOS || {};
-  const PRODUCTS = (window.DOMA_PRODUCTS || []).map(p => ({
-    ...p,
-    photo: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : '',
-    image: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
-    searchText: [p.title, p.brand, p.category, p.subcategory, p.sku, p.variantLabel].join(' ').toLowerCase()
-  }));
+  const PRODUCTS = (window.DOMA_PRODUCTS || []).map(p => {
+    const indexed = buildSearchIndex(p);
+    return {
+      ...p,
+      photo: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : '',
+      image: PHOTOS[p.id] ? 'assets/photos/' + PHOTOS[p.id] : 'assets/products/' + (IMAGE_NAMES[p.img] || 'table') + '.svg',
+      searchText: indexed.searchText,
+      searchStems: indexed.searchStems
+    };
+  });
   const PRODUCT_BY_ID = new Map(PRODUCTS.map(p => [p.id, p]));
 
   const TAXONOMY = Array.isArray(window.DOMA_TAXONOMY) ? window.DOMA_TAXONOMY : [];
@@ -235,8 +328,8 @@
 
   function getFilteredProducts() {
     let list = PRODUCTS.slice();
-    const query = state.query.trim().toLowerCase();
-    if (query) list = list.filter(p => p.searchText.includes(query));
+    const queryInfo = parseSearchQuery(state.query);
+    if (queryInfo.normalized) list = list.filter(p => matchesSearch(p, queryInfo));
     if (state.category !== 'all') list = list.filter(p => p.category === state.category);
     if (state.category !== 'all' && state.subcategory !== 'all') {
       list = list.filter(p => p.subcategory === state.subcategory);
